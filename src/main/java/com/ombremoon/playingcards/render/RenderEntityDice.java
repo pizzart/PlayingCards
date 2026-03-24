@@ -26,7 +26,7 @@ public class RenderEntityDice extends EntityRenderer<EntityDice> {
         //Scale
         //matrixStack.func_227862_a_(0.6F, 0.6F, 0.6F);
 
-        //CardHelper.renderItem(new ItemStack(InitItems.DICE_WHITE.get()), 0, 0,0, matrixStack, buffer, combinedLight);
+        //CardHelper.renderItem(new ItemStack(Items.DICE_WHITE.get()), 0, 0,0, matrixStack, buffer, combinedLight);
 
         //Pop
         pPoseStack.popPose();

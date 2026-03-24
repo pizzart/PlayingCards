@@ -1,13 +1,10 @@
 package com.ombremoon.playingcards.item;
 
 import com.ombremoon.playingcards.entity.EntityPokerChip;
-import com.ombremoon.playingcards.init.InitItems;
+import com.ombremoon.playingcards.init.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
 import com.ombremoon.playingcards.tileentity.TileEntityPokerTable;
-import com.ombremoon.playingcards.util.ItemHelper;
-import com.ombremoon.playingcards.util.Location;
-import com.ombremoon.playingcards.util.StringHelper;
-import com.ombremoon.playingcards.util.UnitChatMessage;
+import com.ombremoon.playingcards.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -46,19 +43,14 @@ public class ItemPokerChip extends ItemBase {
     }
 
     public static Item getPokerChip(byte pokerChipID) {
+        return switch (pokerChipID) {
+            case 1 -> Items.POKER_CHIP_RED.get();
+            case 2 -> Items.POKER_CHIP_BLUE.get();
+            case 3 -> Items.POKER_CHIP_GREEN.get();
+            case 4 -> Items.POKER_CHIP_BLACK.get();
+            default -> Items.POKER_CHIP_WHITE.get();
+        };
 
-        switch (pokerChipID) {
-            case 1:
-                return InitItems.POKER_CHIP_RED.get();
-            case 2:
-                return InitItems.POKER_CHIP_BLUE.get();
-            case 3:
-                return InitItems.POKER_CHIP_GREEN.get();
-            case 4:
-                return InitItems.POKER_CHIP_BLACK.get();
-        }
-
-        return InitItems.POKER_CHIP_WHITE.get();
     }
 
     @Override
@@ -83,20 +75,15 @@ public class ItemPokerChip extends ItemBase {
         ItemStack heldItem = pPlayer.getItemInHand(pUsedHand);
 
         if (pPlayer.isCrouching()) {
-
-            UnitChatMessage unitMessage = getUnitMessage(pPlayer);
             CompoundTag nbt = ItemHelper.getNBT(heldItem);
 
             if (!nbt.hasUUID("OwnerID")) {
-
                 nbt.putUUID("OwnerID", pPlayer.getUUID());
                 nbt.putString("OwnerName", pPlayer.getDisplayName().getString());
 
-                if (pLevel.isClientSide) unitMessage.printMessage(ChatFormatting.GREEN, Component.translatable("message.poker_chip_owner_set"));
+                if (pLevel.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_set").withStyle(ChatFormatting.GREEN));
             }
-
-            else if (pLevel.isClientSide) unitMessage.printMessage(ChatFormatting.RED, Component.translatable("message.poker_chip_owner_error"));
-
+            else if (pLevel.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_error").withStyle(ChatFormatting.RED));
             return InteractionResultHolder.success(heldItem);
         }
 
@@ -131,7 +118,7 @@ public class ItemPokerChip extends ItemBase {
 
                             if (!ownerID.equals(pokerTable.getOwnerID())) {
 
-                                if (world.isClientSide) unitMessage.printMessage(ChatFormatting.RED, Component.translatable("message.poker_chip_table_error"));
+                                if (world.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_table_error").withStyle(ChatFormatting.RED));
                                 return InteractionResult.PASS;
                             }
                         }
@@ -142,7 +129,7 @@ public class ItemPokerChip extends ItemBase {
                     pContext.getItemInHand().shrink(1);
                 }
 
-                else if (world.isClientSide) unitMessage.printMessage(ChatFormatting.RED, Component.translatable("message.poker_chip_owner_missing"));
+                else if (world.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_missing").withStyle(ChatFormatting.RED));
 
                 return InteractionResult.SUCCESS;
             }

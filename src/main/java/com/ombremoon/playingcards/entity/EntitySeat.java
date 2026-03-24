@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.entity;
 
-import com.ombremoon.playingcards.init.InitEntityTypes;
+import com.ombremoon.playingcards.init.EntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -23,7 +23,7 @@ public class EntitySeat extends Entity {
     }
 
     public EntitySeat(Level world, BlockPos sourceBlock) {
-        this(InitEntityTypes.SEAT.get(), world);
+        this(EntityTypes.SEAT.get(), world);
         this.sourceBlock = sourceBlock;
         setPos(sourceBlock.getX() + 0.5F, sourceBlock.getY() + 0.3F, sourceBlock.getZ() + 0.5F);
     }

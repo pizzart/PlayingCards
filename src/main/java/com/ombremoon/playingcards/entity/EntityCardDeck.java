@@ -1,9 +1,8 @@
 package com.ombremoon.playingcards.entity;
 
 import com.ombremoon.playingcards.entity.base.EntityStacked;
-import com.ombremoon.playingcards.init.InitEntityTypes;
-import com.ombremoon.playingcards.init.InitItems;
-import com.ombremoon.playingcards.main.PCReference;
+import com.ombremoon.playingcards.init.EntityTypes;
+import com.ombremoon.playingcards.init.Items;
 import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;
@@ -34,7 +33,7 @@ public class EntityCardDeck extends EntityStacked {
     }
 
     public EntityCardDeck(Level world, Vec3 position, float rotation, byte skinID) {
-        super(InitEntityTypes.CARD_DECK.get(), world, position);
+        super(EntityTypes.CARD_DECK.get(), world, position);
 
         createAndFillDeck();
         shuffleStack();
@@ -67,11 +66,9 @@ public class EntityCardDeck extends EntityStacked {
         if (pHand == InteractionHand.MAIN_HAND) {
 
             if (getStackAmount() > 0) {
-
                 int cardID = getTopStackID();
 
-                ItemStack card = new ItemStack(InitItems.CARD_COVERED.get());
-
+                ItemStack card = new ItemStack(Items.CARD_COVERED.get());
                 card.setDamageValue(cardID);
                 ItemHelper.getNBT(card).putUUID("UUID", getUUID());
                 ItemHelper.getNBT(card).putByte("SkinID", this.entityData.get(SKIN_ID));
@@ -86,7 +83,8 @@ public class EntityCardDeck extends EntityStacked {
                 return pPlayer.getMainHandItem().isEmpty() ? InteractionResult.SUCCESS : InteractionResult.FAIL;
             }
 
-            else if (level().isClientSide) ChatHelper.printModMessage(ChatFormatting.RED, Component.translatable("message.stack_empty"), pPlayer);
+            else if (level().isClientSide())
+                ChatHelper.showActionBarMessage(Component.translatable("message.stack_empty").withStyle(ChatFormatting.RED));
         }
 
         return InteractionResult.FAIL;
@@ -97,14 +95,15 @@ public class EntityCardDeck extends EntityStacked {
         if (pSource.getDirectEntity() instanceof Player player) {
 
             if (player.isCrouching()) {
-                ItemStack deck = new ItemStack(InitItems.CARD_DECK.get());
+                ItemStack deck = new ItemStack(Items.CARD_DECK.get());
                 ItemHelper.getNBT(deck).putByte("SkinID", this.entityData.get(SKIN_ID));
 
                 ItemHelper.spawnStackAtEntity(level(), player, deck);
                 discard();
             } else {
                 shuffleStack();
-                if (level().isClientSide) ChatHelper.printModMessage(ChatFormatting.GREEN, Component.translatable("message.stack_shuffled"), player);
+                if (level().isClientSide())
+                    ChatHelper.showActionBarMessage(Component.translatable("message.stack_shuffled").withStyle(ChatFormatting.BLUE));
             }
 
             return true;

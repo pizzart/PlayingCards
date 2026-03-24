@@ -1,5 +1,6 @@
 package com.ombremoon.playingcards.init;
 
+import com.ombremoon.playingcards.block.BetBlock;
 import com.ombremoon.playingcards.block.BlockBarStool;
 import com.ombremoon.playingcards.block.BlockPokerTable;
 import com.ombremoon.playingcards.block.base.BlockItemBase;
@@ -19,7 +20,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public class InitItems {
+public class Items {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, PCReference.MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, PCReference.MOD_ID);
@@ -28,10 +29,10 @@ public class InitItems {
     //----- BLOCKS ------\\
 
     public static final RegistryObject<Block> POKER_TABLE = BLOCKS.register("poker_table", BlockPokerTable::new);
-    public static final RegistryObject<Item> POKER_TABLE_ITEM = ITEMS.register("poker_table", () -> new BlockItemBase(POKER_TABLE.get()));
-
+    public static final RegistryObject<Block> BET_BLOCK = BLOCKS.register("bet_block", BetBlock::new);
     public static final RegistryObject<Block> BAR_STOOL = BLOCKS.register("bar_stool", BlockBarStool::new);
-    public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItemBase(BAR_STOOL.get()));
+//    public static final RegistryObject<Item> POKER_TABLE_ITEM = ITEMS.register("poker_table", () -> new BlockItemBase(POKER_TABLE.get()));
+//    public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItemBase(BAR_STOOL.get()));
 
     //public static final RegistryObject<Block> CASINO_CARPET_SPACE = BLOCKS.register("casino_carpet_space", BlockCasinoCarpet::new);
     //public static final RegistryObject<Item> CASINO_CARPET_SPACE_ITEM = ITEMS.register("casino_carpet_space", () -> new BlockItemBase(CASINO_CARPET_SPACE.get()));
@@ -48,7 +49,7 @@ public class InitItems {
     public static final RegistryObject<Item> POKER_CHIP_GREEN = ITEMS.register("poker_chip_green", () -> new ItemPokerChip((byte)3,25));
     public static final RegistryObject<Item> POKER_CHIP_BLACK = ITEMS.register("poker_chip_black", () -> new ItemPokerChip((byte)4,100));
 
-    public static final RegistryObject<CreativeModeTab> TAB = TABS.register(PCReference.MOD_ID, () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register(PCReference.MOD_ID, () -> CreativeModeTab.builder()
             .icon(() -> new ItemStack(CARD.get()))
             .displayItems(
                     (itemDisplayParameters, output) -> {
@@ -66,6 +67,7 @@ public class InitItems {
 
     public static void init (IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
+        BLOCKS.getEntries().forEach(r -> ITEMS.register(r.getId().getPath(), () -> new BlockItemBase(r.get())));
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);
     }

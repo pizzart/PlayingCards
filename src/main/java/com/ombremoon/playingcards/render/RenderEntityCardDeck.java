@@ -3,7 +3,7 @@ package com.ombremoon.playingcards.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.ombremoon.playingcards.entity.EntityCardDeck;
-import com.ombremoon.playingcards.init.InitItems;
+import com.ombremoon.playingcards.init.Items;
 import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -22,7 +22,7 @@ public class RenderEntityCardDeck extends EntityRenderer<EntityCardDeck> {
     public void render(EntityCardDeck pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
         super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
 
-        ItemStack cardStack = new ItemStack(InitItems.CARD_COVERED.get());
+        ItemStack cardStack = new ItemStack(Items.CARD_COVERED.get());
         ItemHelper.getNBT(cardStack).putByte("SkinID", pEntity.getSkinID());
 
         pPoseStack.pushPose();

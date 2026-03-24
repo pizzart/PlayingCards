@@ -2,7 +2,7 @@ package com.ombremoon.playingcards.block;
 
 import com.ombremoon.playingcards.tileentity.TileEntityPokerTable;
 import com.ombremoon.playingcards.block.base.BlockContainerBase;
-import com.ombremoon.playingcards.init.InitTileEntityTypes;
+import com.ombremoon.playingcards.init.BlockEntityTypes;
 import com.ombremoon.playingcards.util.Location;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -118,6 +118,6 @@ public class BlockPokerTable extends BlockContainerBase {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-        return InitTileEntityTypes.POKER_TABLE.get().create(blockPos, blockState);
+        return BlockEntityTypes.POKER_TABLE.get().create(blockPos, blockState);
     }
 }

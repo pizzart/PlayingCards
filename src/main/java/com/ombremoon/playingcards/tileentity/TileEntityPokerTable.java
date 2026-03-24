@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.tileentity;
 
-import com.ombremoon.playingcards.init.InitTileEntityTypes;
+import com.ombremoon.playingcards.init.BlockEntityTypes;
 import com.ombremoon.playingcards.tileentity.base.TileEntityBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +24,7 @@ public class TileEntityPokerTable extends TileEntityBase {
     }
 
     public TileEntityPokerTable(BlockPos pPos, BlockState pBlockState) {
-        super(InitTileEntityTypes.POKER_TABLE.get(), pPos, pBlockState);
+        super(BlockEntityTypes.POKER_TABLE.get(), pPos, pBlockState);
     }
 
     public void setOwner(Player player) {

@@ -14,11 +14,8 @@ public class ItemHelper {
     }
 
     public static void spawnStackAtEntity(Level world, Entity entity, ItemStack stack) {
-        spawnStack(world, entity.position().x, entity.position().y, entity.position().z, stack);
-    }
-
-    private static void spawnStack(Level world, double x, double y, double z, ItemStack stack) {
-        ItemEntity item = new ItemEntity(world, x, y, z, stack);
+        ItemEntity item = new ItemEntity(world, entity.getX(), entity.getY(), entity.getZ(), stack);
+        item.setTarget(entity.getUUID());
         item.setNoPickUpDelay();
         item.setDeltaMovement(0, 0, 0);
         world.addFreshEntity(item);

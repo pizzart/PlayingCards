@@ -1,14 +1,13 @@
 package com.ombremoon.playingcards.recipes;
 
-import com.ombremoon.playingcards.init.InitItems;
-import com.ombremoon.playingcards.init.InitRecipes;
+import com.ombremoon.playingcards.init.Items;
+import com.ombremoon.playingcards.init.Recipes;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -30,7 +29,7 @@ public class CardDeckRecipe extends CustomRecipe {
 
             if (i != 4) {
 
-                if (stackInSlot.getItem() != Items.PAPER) {
+                if (stackInSlot.getItem() != net.minecraft.world.item.Items.PAPER) {
                     matches = false;
                 }
             }
@@ -38,7 +37,7 @@ public class CardDeckRecipe extends CustomRecipe {
 
         ItemStack middleSlot = pContainer.getItem(4);
 
-        if (middleSlot.getItem() != Items.BLUE_DYE && middleSlot.getItem() != Items.RED_DYE && middleSlot.getItem() != Items.BLACK_DYE && middleSlot.getItem() != Items.PINK_DYE) {
+        if (middleSlot.getItem() != net.minecraft.world.item.Items.BLUE_DYE && middleSlot.getItem() != net.minecraft.world.item.Items.RED_DYE && middleSlot.getItem() != net.minecraft.world.item.Items.BLACK_DYE && middleSlot.getItem() != net.minecraft.world.item.Items.PINK_DYE) {
             matches = false;
         }
 
@@ -48,20 +47,20 @@ public class CardDeckRecipe extends CustomRecipe {
     @Override
     public ItemStack assemble(CraftingContainer pContainer, RegistryAccess pRegistryAccess) {
 
-        ItemStack result = new ItemStack(InitItems.CARD_DECK.get());
+        ItemStack result = new ItemStack(Items.CARD_DECK.get());
         CompoundTag nbt = ItemHelper.getNBT(result);
 
         ItemStack middleSlot = pContainer.getItem(4);
 
-        if (middleSlot.getItem() == Items.RED_DYE) {
+        if (middleSlot.getItem() == net.minecraft.world.item.Items.RED_DYE) {
             nbt.putByte("SkinID", (byte)1);
         }
 
-        else if (middleSlot.getItem() == Items.BLACK_DYE) {
+        else if (middleSlot.getItem() == net.minecraft.world.item.Items.BLACK_DYE) {
             nbt.putByte("SkinID", (byte)2);
         }
 
-        else if (middleSlot.getItem() == Items.PINK_DYE) {
+        else if (middleSlot.getItem() == net.minecraft.world.item.Items.PINK_DYE) {
             nbt.putByte("SkinID", (byte)3);
         }
 
@@ -75,6 +74,6 @@ public class CardDeckRecipe extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return InitRecipes.DECK.get();
+        return Recipes.DECK.get();
     }
 }

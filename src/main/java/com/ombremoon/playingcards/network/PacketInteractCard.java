@@ -24,15 +24,11 @@ public class PacketInteractCard {
     }
 
     public static void handle(PacketInteractCard packet, Supplier<NetworkEvent.Context> ctx) {
-
         ctx.get().enqueueWork(() -> {
-
             ServerPlayer player = ctx.get().getSender();
 
             if (player != null) {
-
                 if (packet.command.equalsIgnoreCase("flipinv")) {
-
                     Item item = player.getMainHandItem().getItem();
 
                     if (item instanceof ItemCardCovered) {

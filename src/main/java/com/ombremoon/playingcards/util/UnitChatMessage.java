@@ -16,7 +16,6 @@ public class UnitChatMessage {
     }
 
     public void printMessage(ChatFormatting format, MutableComponent message) {
-
         for (Entity player : players) {
             player.sendSystemMessage(Component.literal("[").withStyle(ChatFormatting.WHITE).append(getUnitName().append("] ")).append(message.withStyle(format)));
         }

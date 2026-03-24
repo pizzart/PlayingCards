@@ -1,7 +1,9 @@
 {
-
   "block.playingcards.poker_table": "Poker Table",
   "block.playingcards.bar_stool": "Bar Stool",
+  "block.playingcards.bet_block": "Betting Line",
+
+  "container.bet": "Betting Line",
 
   "item.playingcards.card_deck": "Card Deck",
   "item.playingcards.card_covered": "Covered Card",
@@ -17,6 +19,9 @@
 
   "lore.cover": "Cover:",
 
+  "cost.value": "Value: %i",
+  "cost.total": "Total: %i",
+
   "card.ace": "Ace",
   "card.jack": "Jack",
   "card.queen": "Queen",
@@ -26,6 +31,7 @@
   "card.clubs": "Clubs",
   "card.diamonds": "Diamonds",
   "card.hearts": "Hearts",
+  "card.name": "%s %s %s",
 
   "card.skin.blue": "Classic Blue",
   "card.skin.red": "Classic Red",

@@ -1,6 +1,7 @@
 package com.ombremoon.playingcards.entity;
 
 import com.ombremoon.playingcards.entity.base.EntityStacked;
+import com.ombremoon.playingcards.init.Items;
 import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;
@@ -11,8 +12,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import com.ombremoon.playingcards.init.InitEntityTypes;
-import com.ombremoon.playingcards.init.InitItems;
+import com.ombremoon.playingcards.init.EntityTypes;
 import com.ombremoon.playingcards.item.ItemPokerChip;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -39,7 +39,7 @@ public class EntityPokerChip extends EntityStacked {
     }
 
     public EntityPokerChip(Level world, Vec3 position, UUID ownerID, String ownerName, byte firstChipID) {
-        super(InitEntityTypes.POKER_CHIP.get(), world, position);
+        super(EntityTypes.POKER_CHIP.get(), world, position);
 
         createStack();
         addToTop(firstChipID);
@@ -102,12 +102,12 @@ public class EntityPokerChip extends EntityStacked {
                         }
 
                         else {
-                            if (level().isClientSide) ChatHelper.printModMessage(ChatFormatting.RED, Component.translatable("message.stack_full"), pPlayer);
+                            if (level().isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.stack_full").withStyle(ChatFormatting.RED));
                         }
                     }
                 }
 
-                else if (level().isClientSide) ChatHelper.printModMessage(ChatFormatting.RED, Component.translatable("message.stack_owner_error"), pPlayer);
+                else if (level().isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.stack_owner_error").withStyle(ChatFormatting.RED));
             }
         }
 
@@ -138,11 +138,11 @@ public class EntityPokerChip extends EntityStacked {
                 if (chipID == 4) blackAmount++;
             }
 
-            if (whiteAmount > 0) spawnChip(player, InitItems.POKER_CHIP_WHITE.get(), whiteAmount);
-            if (redAmount > 0) spawnChip(player, InitItems.POKER_CHIP_RED.get(), redAmount);
-            if (blueAmount > 0) spawnChip(player, InitItems.POKER_CHIP_BLUE.get(), blueAmount);
-            if (greenAmount > 0) spawnChip(player, InitItems.POKER_CHIP_GREEN.get(), greenAmount);
-            if (blackAmount > 0) spawnChip(player, InitItems.POKER_CHIP_BLACK.get(), blackAmount);
+            if (whiteAmount > 0) spawnChip(player, Items.POKER_CHIP_WHITE.get(), whiteAmount);
+            if (redAmount > 0) spawnChip(player, Items.POKER_CHIP_RED.get(), redAmount);
+            if (blueAmount > 0) spawnChip(player, Items.POKER_CHIP_BLUE.get(), blueAmount);
+            if (greenAmount > 0) spawnChip(player, Items.POKER_CHIP_GREEN.get(), greenAmount);
+            if (blackAmount > 0) spawnChip(player, Items.POKER_CHIP_BLACK.get(), blackAmount);
 
             discard();
 

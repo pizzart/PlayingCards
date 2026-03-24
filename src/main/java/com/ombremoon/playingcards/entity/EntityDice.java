@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.entity;
 
-import com.ombremoon.playingcards.init.InitEntityTypes;
+import com.ombremoon.playingcards.init.EntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -22,7 +22,7 @@ public class EntityDice extends Entity {
     }
 
     public EntityDice(Level world, Vec3 position, float rotation) {
-        this(InitEntityTypes.DICE.get(), world);
+        this(EntityTypes.DICE.get(), world);
         setPos(position.x, position.y, position.z);
         setRot(rotation, 0);
 

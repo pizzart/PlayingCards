@@ -20,7 +20,7 @@ public class ItemCard extends ItemCardCovered {
 
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-        pTooltipComponents.add(CardHelper.getCardName(pStack.getDamageValue()).withStyle(ChatFormatting.GOLD));
+        pTooltipComponents.add(CardHelper.getCardNameColored(pStack.getDamageValue()));
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
     }
 }

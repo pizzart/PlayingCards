@@ -7,12 +7,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class CardHelper {
-
+    public static final String[] SUITES = {"card.spades", "card.clubs", "card.diamonds", "card.hearts"};
     public static final String[] CARD_SKIN_NAMES = {"card.skin.blue", "card.skin.red", "card.skin.black", "card.skin.pig"};
 
     public static void renderItem(ItemStack stack, Level level, double offsetX, double offsetY, double offsetZ, PoseStack matrixStack, MultiBufferSource buffer, int combinedLight) {
@@ -25,49 +26,32 @@ public class CardHelper {
     }
 
     public static MutableComponent getCardName(int id) {
-
-        String type = "card.ace";
-
         int typeID = id / 4 + 1;
+        String type = switch (typeID) {
+            case 1 -> "card.ace";
+            case 11 -> "card.jack";
+            case 12 -> "card.queen";
+            case 13 -> "card.king";
+            default -> String.valueOf(typeID); // yes, 99 is possible
+        };
+        String suite = SUITES[id % 4];
+        return Component.translatable("card.name",
+                Component.translatable(type),
+                Component.translatable("card.of"),
+                Component.translatable(suite));
+    }
 
-        if (typeID > 1 && typeID < 11) {
-            type = "" + typeID;
-        }
+    public static int getCardColor(int id) {
+        return switch (id % 4) {
+            case 0 -> -16382168;
+            case 1 -> -11079763;
+            case 2 -> -1726935;
+            case 3 -> -906910;
+            default -> -1;
+        };
+    }
 
-        if (typeID > 10) {
-            type = "card.jack";
-
-            if (typeID > 11) {
-                type = "card.queen";
-
-                if (typeID > 12) {
-                    type = "card.king";
-                }
-            }
-        }
-
-        String suite = "card.spades";
-
-        int suiteID = id % 4;
-
-        switch(suiteID) {
-
-            case 1: {
-                suite = "card.clubs";
-                break;
-            }
-
-            case 2: {
-                suite = "card.diamonds";
-                break;
-            }
-
-            case 3: {
-                suite = "card.hearts";
-                break;
-            }
-        }
-
-        return Component.translatable(type).append(" ").append(Component.translatable("card.of").append(" ").append(Component.translatable(suite)));
+    public static MutableComponent getCardNameColored(int id) {
+        return getCardName(id).withStyle(style -> style.withColor(TextColor.fromRgb(getCardColor(id))));
     }
 }

@@ -15,24 +15,16 @@ public class CardInteractEvent {
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public void onLeftClick(InputEvent.MouseButton event) {
-
         Minecraft mc = Minecraft.getInstance();
-
         if (mc.screen == null) {
-
             if (event.getAction() == 1 && event.getButton() == 0) {
-
                 Player player = mc.player;
-
                 if (mc.level != null && player != null) {
-
                     ItemStack heldStack = player.getMainHandItem();
-
                     if (heldStack.getItem() instanceof ItemCardCovered card) {
                         card.flipCard(heldStack, player);
-
                         ModNetworking.cardInteract("flipinv");
-                        event.setCanceled(true);
+//                        event.setCanceled(true);
                     }
                 }
             }

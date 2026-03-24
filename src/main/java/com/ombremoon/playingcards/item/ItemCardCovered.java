@@ -2,7 +2,7 @@ package com.ombremoon.playingcards.item;
 
 import com.ombremoon.playingcards.entity.EntityCard;
 import com.ombremoon.playingcards.entity.EntityCardDeck;
-import com.ombremoon.playingcards.init.InitItems;
+import com.ombremoon.playingcards.init.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
 import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
@@ -39,14 +39,12 @@ public class ItemCardCovered extends ItemBase {
     }
 
     public void flipCard(ItemStack heldItem, LivingEntity entity) {
-
         if (entity instanceof Player player) {
-
             if (heldItem.getItem() instanceof ItemCardCovered) {
                 CompoundTag heldNBT = ItemHelper.getNBT(heldItem);
 
-                Item nextCard = InitItems.CARD.get();
-                if (!heldNBT.getBoolean("Covered")) nextCard = InitItems.CARD_COVERED.get();
+                Item nextCard = Items.CARD.get();
+                if (!heldNBT.getBoolean("Covered")) nextCard = Items.CARD_COVERED.get();
 
                 ItemStack newCard = new ItemStack(nextCard);
                 newCard.setDamageValue(heldItem.getDamageValue());
@@ -101,9 +99,7 @@ public class ItemCardCovered extends ItemBase {
         Player player = pContext.getPlayer();
 
         if (player != null) {
-
             if (!player.isCrouching()) {
-
                 BlockPos pos = pContext.getClickedPos();
                 List<EntityCardDeck> closeDecks = pContext.getLevel().getEntitiesOfClass(EntityCardDeck.class, new AABB(pos.getX() - 8, pos.getY() - 8, pos.getZ() - 8, pos.getX() + 8, pos.getY() + 8, pos.getZ() + 8));
 
@@ -112,9 +108,7 @@ public class ItemCardCovered extends ItemBase {
                 UUID deckID = nbt.getUUID("UUID");
 
                 for (EntityCardDeck closeDeck : closeDecks) {
-
                     if (closeDeck.getUUID().equals(deckID)) {
-
                         Level world = pContext.getLevel();
                         EntityCard cardDeck = new EntityCard(world, pContext.getClickLocation(), pContext.getRotation(), nbt.getByte("SkinID"), deckID, nbt.getBoolean("Covered"), (byte) pContext.getItemInHand().getDamageValue());
                         world.addFreshEntity(cardDeck);
