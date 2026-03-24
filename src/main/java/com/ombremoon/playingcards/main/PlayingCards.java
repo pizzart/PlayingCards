@@ -29,11 +29,11 @@ public class PlayingCards {
     public static Logger LOGGER = LogManager.getLogger(PCReference.MOD_ID);
     public PlayingCards() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-//        CommonClass.init(modEventBus);
-//        modEventBus.addListener(this::onCommonSetup);
-//        modEventBus.addListener(this::onServerSetup);
-//        modEventBus.addListener(this::onClientSetup);
-//        MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
+        CommonClass.init(modEventBus);
+        modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(this::onServerSetup);
+        modEventBus.addListener(this::onClientSetup);
+        MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
         MinecraftForge.EVENT_BUS.register(this);
         EntityDataSerializers.registerSerializer(PCDataSerializers.STACK);
     }
@@ -54,16 +54,16 @@ public class PlayingCards {
     }
 
     private void onClientSetup(final FMLClientSetupEvent event) {
+        LOGGER.debug("client setup!");
         ModelOverrides.init();
 
-        LOGGER.debug("client setup!");
+        event.enqueueWork(
+                () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new)
+        );
         EntityRenderers.register(EntityTypes.CARD.get(), RenderEntityCard::new);
         EntityRenderers.register(EntityTypes.CARD_DECK.get(), RenderEntityCardDeck::new);
         EntityRenderers.register(EntityTypes.POKER_CHIP.get(), RenderEntityPokerChip::new);
         EntityRenderers.register(EntityTypes.DICE.get(), RenderEntityDice::new);
         EntityRenderers.register(EntityTypes.SEAT.get(), RenderEntitySeat::new);
-//        event.enqueueWork(
-//                () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new)
-//        );
     }
 }

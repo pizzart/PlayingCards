@@ -31,8 +31,9 @@ public class Items {
     public static final RegistryObject<Block> POKER_TABLE = BLOCKS.register("poker_table", BlockPokerTable::new);
     public static final RegistryObject<Block> BET_BLOCK = BLOCKS.register("bet_block", BetBlock::new);
     public static final RegistryObject<Block> BAR_STOOL = BLOCKS.register("bar_stool", BlockBarStool::new);
-//    public static final RegistryObject<Item> POKER_TABLE_ITEM = ITEMS.register("poker_table", () -> new BlockItemBase(POKER_TABLE.get()));
-//    public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItemBase(BAR_STOOL.get()));
+    public static final RegistryObject<Item> POKER_TABLE_ITEM = ITEMS.register("poker_table", () -> new BlockItemBase(POKER_TABLE.get()));
+    public static final RegistryObject<Item> BET_BLOCK_ITEM = ITEMS.register("bet_block", () -> new BlockItemBase(BET_BLOCK.get()));
+    public static final RegistryObject<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool", () -> new BlockItemBase(BAR_STOOL.get()));
 
     //public static final RegistryObject<Block> CASINO_CARPET_SPACE = BLOCKS.register("casino_carpet_space", BlockCasinoCarpet::new);
     //public static final RegistryObject<Item> CASINO_CARPET_SPACE_ITEM = ITEMS.register("casino_carpet_space", () -> new BlockItemBase(CASINO_CARPET_SPACE.get()));
@@ -66,8 +67,8 @@ public class Items {
     //public static final RegistryObject<Item> DICE_WHITE = ITEMS.register("dice_white", ItemDice::new);
 
     public static void init (IEventBus modEventBus) {
+//        BLOCKS.getEntries().forEach(r -> ITEMS.register(r.getId().getPath(), () -> new BlockItemBase(r.get())));
         BLOCKS.register(modEventBus);
-        BLOCKS.getEntries().forEach(r -> ITEMS.register(r.getId().getPath(), () -> new BlockItemBase(r.get())));
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);
     }

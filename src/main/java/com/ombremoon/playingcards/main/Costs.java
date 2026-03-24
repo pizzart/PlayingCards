@@ -139,19 +139,19 @@ public class Costs {
             CostSource source = CostSource.RANDOM;
             ResourceLocation location;
             if (key.startsWith("#")) {
-                System.out.println("skipping # tag");
+                System.out.println("setting source as tag");
                 location = ResourceLocation.tryParse(key.substring(1));
-//                if (location != null) {
-//                    TagKey<Block> blockTag = TagKey.create(ForgeRegistries.BLOCKS.getRegistryKey(), location);
-//                    if (ForgeRegistries.BLOCKS.tags().isKnownTagName(blockTag)) {
-//                        source = CostSource.BLOCK_TAG;
-//                    } else {
-//                        TagKey<Item> itemTag = TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), location);
-//                        if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTag)) {
-//                            source = CostSource.ITEM_TAG;
-//                        }
-//                    }
-//                }
+                if (location != null) {
+                    TagKey<Block> blockTag = TagKey.create(ForgeRegistries.BLOCKS.getRegistryKey(), location);
+                    if (ForgeRegistries.BLOCKS.tags().isKnownTagName(blockTag)) {
+                        source = CostSource.BLOCK_TAG;
+                    } else {
+                        TagKey<Item> itemTag = TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), location);
+                        if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTag)) {
+                            source = CostSource.ITEM_TAG;
+                        }
+                    }
+                }
             } else {
                 location = ResourceLocation.tryParse(key);
                 source = CostSource.DIRECT;

@@ -17,12 +17,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BetBlockEntity extends RandomizableContainerBlockEntity {
-    private NonNullList<ItemStack> items = NonNullList.withSize(54, ItemStack.EMPTY);
+public class BetBlockEntity extends BaseContainerBlockEntity {
+    private NonNullList<ItemStack> items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
     private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
         protected void onOpen(Level p_155062_, BlockPos p_155063_, BlockState p_155064_) {
             BetBlockEntity.this.playSound(p_155064_, SoundEvents.BARREL_OPEN);
@@ -53,19 +53,67 @@ public class BetBlockEntity extends RandomizableContainerBlockEntity {
 
     protected void saveAdditional(CompoundTag pTag) {
         super.saveAdditional(pTag);
-        if (!this.trySaveLootTable(pTag)) {
-            ContainerHelper.saveAllItems(pTag, this.items);
-        }
-
+        ContainerHelper.saveAllItems(pTag, this.items);
     }
 
     public void load(CompoundTag pTag) {
         super.load(pTag);
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        if (!this.tryLoadLootTable(pTag)) {
-            ContainerHelper.loadAllItems(pTag, this.items);
+        ContainerHelper.loadAllItems(pTag, this.items);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = super.getUpdateTag();
+        saveAdditional(tag);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        if (tag != null) {
+            load(tag);
+        }
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.getItems().stream().allMatch(ItemStack::isEmpty);
+    }
+
+    @Override
+    public ItemStack getItem(int i) {
+        return this.getItems().get(i);
+    }
+
+    @Override
+    public ItemStack removeItem(int i, int j) {
+        ItemStack itemStack = ContainerHelper.removeItem(this.getItems(), i, j);
+        if (!itemStack.isEmpty()) {
+            this.setChanged();
         }
 
+        return itemStack;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int i) {
+        return ContainerHelper.takeItem(this.getItems(), i);
+    }
+
+    @Override
+    public void setItem(int i, ItemStack arg) {
+        this.getItems().set(i, arg);
+        if (arg.getCount() > this.getMaxStackSize()) {
+            arg.setCount(this.getMaxStackSize());
+        }
+
+        this.setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player arg) {
+        return Container.stillValidBlockEntity(this, arg);
     }
 
     /**
@@ -79,16 +127,12 @@ public class BetBlockEntity extends RandomizableContainerBlockEntity {
         return this.items;
     }
 
-    protected void setItems(NonNullList<ItemStack> pItems) {
-        this.items = pItems;
-    }
-
     protected Component getDefaultName() {
         return Component.translatable("container.bet");
     }
 
     protected AbstractContainerMenu createMenu(int pId, Inventory pPlayer) {
-        return BetBlockMenu.sixRows(pId, pPlayer);
+        return new BetBlockMenu(pId, pPlayer, this);
     }
 
     public void startOpen(Player pPlayer) {
@@ -122,5 +166,10 @@ public class BetBlockEntity extends RandomizableContainerBlockEntity {
         double d1 = (double)this.worldPosition.getY() + 0.5D + (double)vec3i.getY() / 2.0D;
         double d2 = (double)this.worldPosition.getZ() + 0.5D + (double)vec3i.getZ() / 2.0D;
         this.level.playSound(null, d0, d1, d2, pSound, SoundSource.BLOCKS, 0.5F, this.level.random.nextFloat() * 0.1F + 0.9F);
+    }
+
+    @Override
+    public void clearContent() {
+        this.getItems().clear();
     }
 }

@@ -19,8 +19,8 @@
 
   "lore.cover": "Cover:",
 
-  "cost.value": "Value: %i",
-  "cost.total": "Total: %i",
+  "cost.value": "Value: %s",
+  "cost.total": "Total: %s",
 
   "card.ace": "Ace",
   "card.jack": "Jack",

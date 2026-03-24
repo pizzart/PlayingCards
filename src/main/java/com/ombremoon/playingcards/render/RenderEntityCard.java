@@ -77,7 +77,6 @@ public class RenderEntityCard extends EntityRenderer<EntityCard> {
 
             pMatrixStack.popPose();
         }
-
     }
 
     @Override

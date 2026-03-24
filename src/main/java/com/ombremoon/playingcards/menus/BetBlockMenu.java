@@ -1,35 +1,30 @@
 package com.ombremoon.playingcards.menus;
 
+import com.ombremoon.playingcards.init.MenuTypes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class BetBlockMenu extends AbstractContainerMenu {
     private final Container container;
-    private final int containerRows;
+    private static final int ROWS = 6;
 
-    private BetBlockMenu(MenuType<?> pType, int pContainerId, Inventory pPlayerInventory, int pRows) {
-        this(pType, pContainerId, pPlayerInventory, new SimpleContainer(9 * pRows), pRows);
+    public BetBlockMenu(int pContainerId, Inventory pPlayerInventory) {
+        this(pContainerId, pPlayerInventory, new SimpleContainer(54));
     }
 
-    public static BetBlockMenu sixRows(int pContainerId, Inventory pPlayerInventory) {
-        return new BetBlockMenu(MenuType.GENERIC_9x6, pContainerId, pPlayerInventory, 6);
-    }
-
-    public BetBlockMenu(MenuType<?> pType, int pContainerId, Inventory pPlayerInventory, Container pContainer, int pRows) {
-        super(pType, pContainerId);
-        checkContainerSize(pContainer, pRows * 9);
+    public BetBlockMenu(int pContainerId, Inventory pPlayerInventory, Container pContainer) {
+        super(MenuTypes.BET_MENU.get(), pContainerId);
+        checkContainerSize(pContainer, ROWS * 9);
         this.container = pContainer;
-        this.containerRows = pRows;
         pContainer.startOpen(pPlayerInventory.player);
-        int i = (this.containerRows - 4) * 18;
+        int i = (ROWS - 4) * 18;
 
-        for(int j = 0; j < this.containerRows; ++j) {
+        for(int j = 0; j < ROWS; ++j) {
             for(int k = 0; k < 9; ++k) {
                 this.addSlot(new Slot(pContainer, k + j * 9, 8 + k * 18, 18 + j * 18));
             }
@@ -64,11 +59,11 @@ public class BetBlockMenu extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack itemstack1 = slot.getItem();
             itemstack = itemstack1.copy();
-            if (pIndex < this.containerRows * 9) {
-                if (!this.moveItemStackTo(itemstack1, this.containerRows * 9, this.slots.size(), true)) {
+            if (pIndex < ROWS * 9) {
+                if (!this.moveItemStackTo(itemstack1, ROWS * 9, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(itemstack1, 0, this.containerRows * 9, false)) {
+            } else if (!this.moveItemStackTo(itemstack1, 0, ROWS * 9, false)) {
                 return ItemStack.EMPTY;
             }
 
@@ -95,6 +90,6 @@ public class BetBlockMenu extends AbstractContainerMenu {
     }
 
     public int getRowCount() {
-        return this.containerRows;
+        return ROWS;
     }
 }

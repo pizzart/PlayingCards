@@ -8,13 +8,13 @@ public class CommonClass {
 
     public static void init(IEventBus modEventBus) {
         Items.init(modEventBus);
-//        MenuTypes.init(modEventBus);
+        MenuTypes.init(modEventBus);
         EntityTypes.init(modEventBus);
         BlockEntityTypes.init(modEventBus);
         Recipes.init(modEventBus);
     }
 
     public static ResourceLocation customLocation(String name) {
-        return new ResourceLocation(PCReference.MOD_ID, name);
+        return ResourceLocation.fromNamespaceAndPath(PCReference.MOD_ID, name);
     }
 }

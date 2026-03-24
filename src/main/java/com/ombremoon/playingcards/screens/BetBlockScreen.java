@@ -14,7 +14,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.List;
 
 public class BetBlockScreen extends AbstractContainerScreen<BetBlockMenu> {
-    private static final ResourceLocation CONTAINER_BACKGROUND = new ResourceLocation("textures/gui/container/generic_54.png");
+    private static final ResourceLocation CONTAINER_BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
     private final int containerRows;
 
     public BetBlockScreen(BetBlockMenu pMenu, Inventory pPlayerInventory, Component pTitle) {

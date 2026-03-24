@@ -1,70 +1,81 @@
 plugins {
 //    id 'eclipse'
+    id 'java'
     id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,7.0)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+    id 'dev.architectury.loom' version "1.13-SNAPSHOT"
+//    id 'net.minecraftforge.gradle' version '[7.0.11,8.0)'
+//    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 //    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = mod_version
 group = mod_group_id
+base.archivesName = mod_id
 
-base {
-    archivesName = mod_id
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
-
-    copyIdeResources = true
-
-    runs {
-        configureEach {
-            workingDirectory project.file('run')
-
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
-        }
-
-        client {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-        }
-
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        data {
-            workingDirectory project.file('run-data')
-
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-        }
-    }
-}
+//minecraft {
+//    runs {
+//        configureEach {
+//            workingDir.convention layout.projectDirectory.dir('run')
+//
+//            systemProperty 'forge.logging.markers', 'REGISTRIES'
+//
+//            systemProperty 'forge.logging.console.level', 'debug'
+//
+//            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+//
+//            //args "-mixin.config=${mod_id}.mixins.json"
+//        }
+//
+//        register('client') {
+//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+//        }
+//
+//        register('server') {
+//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+//            args '--nogui'
+//        }
+//
+//        register('gameTestServer') {
+//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+//        }
+//
+//        register('data') {
+//            workingDir = layout.projectDirectory.dir('run-data')
+//
+//            args '--mod', mod_id, '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
+//        }
+//    }
+//}
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-
+//    minecraft.mavenizer(it)
+//    maven fg.forgeMaven
+//    maven fg.minecraftLibsMaven
+//    exclusiveContent {
+//        forRepository {
+//            maven {
+//                name = 'Sponge'
+//                url = 'https://repo.spongepowered.org/repository/maven-public'
+//            }
+//        }
+//        filter {
+//            includeGroupAndSubgroups('org.spongepowered')
+//        }
+//    }
+//    mavenCentral()
+//    mavenLocal()
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    forge "net.minecraftforge:forge:${project.forge_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -110,6 +121,8 @@ publishing {
         }
     }
 }
+
+idea.module { downloadJavadoc = downloadSources = true }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
