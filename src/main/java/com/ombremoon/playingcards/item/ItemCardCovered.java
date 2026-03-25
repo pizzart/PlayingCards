@@ -2,7 +2,7 @@ package com.ombremoon.playingcards.item;
 
 import com.ombremoon.playingcards.entity.EntityCard;
 import com.ombremoon.playingcards.entity.EntityCardDeck;
-import com.ombremoon.playingcards.init.Items;
+import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
 import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;

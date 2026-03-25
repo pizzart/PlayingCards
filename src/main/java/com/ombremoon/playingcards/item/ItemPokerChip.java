@@ -1,9 +1,9 @@
 package com.ombremoon.playingcards.item;
 
 import com.ombremoon.playingcards.entity.EntityPokerChip;
-import com.ombremoon.playingcards.init.Items;
+import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
-import com.ombremoon.playingcards.tileentity.TileEntityPokerTable;
+import com.ombremoon.playingcards.block.entity.TileEntityPokerTable;
 import com.ombremoon.playingcards.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;

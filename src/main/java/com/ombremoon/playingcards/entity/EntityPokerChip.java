@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.entity;
 
 import com.ombremoon.playingcards.entity.base.EntityStacked;
-import com.ombremoon.playingcards.init.Items;
+import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;
@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import com.ombremoon.playingcards.init.EntityTypes;
+import com.ombremoon.playingcards.registry.EntityTypes;
 import com.ombremoon.playingcards.item.ItemPokerChip;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

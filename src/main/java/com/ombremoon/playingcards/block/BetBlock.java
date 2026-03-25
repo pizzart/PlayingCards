@@ -1,5 +1,6 @@
 package com.ombremoon.playingcards.block;
 
+import com.ombremoon.playingcards.block.entity.BetBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

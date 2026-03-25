@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.main;
 
-import com.ombremoon.playingcards.init.*;
+import com.ombremoon.playingcards.registry.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 

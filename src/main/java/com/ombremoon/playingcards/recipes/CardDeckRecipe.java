@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.recipes;
 
-import com.ombremoon.playingcards.init.Items;
-import com.ombremoon.playingcards.init.Recipes;
+import com.ombremoon.playingcards.registry.Items;
+import com.ombremoon.playingcards.registry.Recipes;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;

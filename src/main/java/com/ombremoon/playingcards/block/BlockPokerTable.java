@@ -1,8 +1,8 @@
 package com.ombremoon.playingcards.block;
 
-import com.ombremoon.playingcards.tileentity.TileEntityPokerTable;
+import com.ombremoon.playingcards.block.entity.TileEntityPokerTable;
 import com.ombremoon.playingcards.block.base.BlockContainerBase;
-import com.ombremoon.playingcards.init.BlockEntityTypes;
+import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.util.Location;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

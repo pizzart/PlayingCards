@@ -9,6 +9,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraftforge.fml.util.thread.SidedThreadGroups;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,13 +22,15 @@ public class CostsReloadListener extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> objects, ResourceManager resourceManager, ProfilerFiller profiler) {
-        System.out.println(objects);
         Costs.COSTS.clear();
         objects.forEach((id, json) -> Costs.COSTS.merge(Costs.load(json)));
 
-        MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+//        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 
-        if (server != null) ModNetworking.sendToClients(new SyncCostsPacket(Costs.COSTS));
-        System.out.println(Costs.COSTS);
+//        if (server != null) {
+//            System.out.println("adding random");
+//            Costs.COSTS.addMissingRandom(server.getWorldData().worldGenOptions().seed());
+//            ModNetworking.sendToClients(new SyncCostsPacket(Costs.COSTS));
+//        }
     }
 }

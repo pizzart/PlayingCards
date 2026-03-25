@@ -4,8 +4,6 @@ import com.ombremoon.playingcards.main.Costs;
 import com.ombremoon.playingcards.network.ModNetworking;
 import com.ombremoon.playingcards.network.SyncCostsPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 

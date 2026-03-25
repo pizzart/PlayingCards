@@ -4,15 +4,17 @@ import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.IReverseTag;
+import net.minecraftforge.registries.tags.ITagManager;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -38,15 +40,12 @@ public class Costs {
     }
 
     private static Costs deserialize(Map<CostKey, Integer> raw) {
-        System.out.println("deserializing");
         Map<ResourceLocation, CostItem> costItems = raw.entrySet().stream().map(e -> new CostItem(e.getKey(), e.getValue())).collect(Collectors.toMap(
                 c -> c.key.location,
                 c -> c
         ));
 //        Map<ResourceLocation, Integer> all = new HashMap<>();
 //        costItems.forEach(i -> i.key.ITEMS.forEach(l -> all.put(l, i.value)));
-//        addMissingRandom(parsed);
-        System.out.println("deserialized");
         return new Costs(costItems, new HashMap<>());
     }
 
@@ -57,10 +56,16 @@ public class Costs {
         ));
     }
 
-    private static void addMissingRandom(List<ResourceLocation> added, Set<CostItem> costItems) {
-        RandomSource random = RandomSource.create();
-//        ForgeRegistries.BLOCKS.getKeys().forEach(r -> map.putIfAbsent(r, new Cost(random.nextIntBetweenInclusive(1, 5), Optional.of(CostSource.RANDOM))));
-//        ForgeRegistries.ITEMS.getKeys().forEach(r -> map.putIfAbsent(r, new Cost(random.nextIntBetweenInclusive(1, 10), Optional.of(CostSource.RANDOM))));
+    public void addMissingRandom(long seed) {
+        RandomSource random = RandomSource.create(seed);
+        ForgeRegistries.BLOCKS.tags().forEach(r -> {
+            ResourceLocation location = r.getKey().location();
+            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM), random.nextIntBetweenInclusive(1, 5)));
+        });
+        ForgeRegistries.BLOCKS.tags().forEach(r -> {
+            ResourceLocation location = r.getKey().location();
+            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM), random.nextIntBetweenInclusive(1, 5)));
+        });
     }
 
     public int getItemCost(ItemStack itemStack) {
@@ -99,7 +104,6 @@ public class Costs {
     }
 
     public static Costs load(JsonElement json) {
-        System.out.println("loading");
         return CODEC.parse(JsonOps.INSTANCE, json)
                 .resultOrPartial(msg -> System.err.println("Failed to parse Costs JSON: " + msg))
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Costs JSON"));
@@ -135,31 +139,13 @@ public class Costs {
         public CostSource source;
 
         public CostKey(String key) {
-//            List<ResourceLocation> keys = new ArrayList<>();
-            CostSource source = CostSource.RANDOM;
-            ResourceLocation location;
-            if (key.startsWith("#")) {
-                System.out.println("setting source as tag");
-                location = ResourceLocation.tryParse(key.substring(1));
-                if (location != null) {
-                    TagKey<Block> blockTag = TagKey.create(ForgeRegistries.BLOCKS.getRegistryKey(), location);
-                    if (ForgeRegistries.BLOCKS.tags().isKnownTagName(blockTag)) {
-                        source = CostSource.BLOCK_TAG;
-                    } else {
-                        TagKey<Item> itemTag = TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), location);
-                        if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTag)) {
-                            source = CostSource.ITEM_TAG;
-                        }
-                    }
-                }
-            } else {
-                location = ResourceLocation.tryParse(key);
-                source = CostSource.DIRECT;
-            }
+            this(key, parseKey(key), getSource(key));
+        }
+
+        public CostKey(String key, ResourceLocation location, CostSource source) {
             this.key = key;
             this.location = location;
             this.keys = new HashSet<>();
-//            ITEMS = keys;
             this.source = source;
         }
 
@@ -168,13 +154,15 @@ public class Costs {
                 switch (source) {
                     case BLOCK_TAG -> {
                         ResourceLocation location = ResourceLocation.tryParse(key.substring(1));
-                        TagKey<Block> blockTag = TagKey.create(ForgeRegistries.BLOCKS.getRegistryKey(), location);
-                        ForgeRegistries.BLOCKS.tags().getTag(blockTag).forEach(block -> keys.add(ForgeRegistries.BLOCKS.getKey(block)));
+                        ITagManager<Block> blockTags = ForgeRegistries.BLOCKS.tags();
+                        TagKey<Block> blockTag = blockTags.createTagKey(location);
+                        blockTags.getTag(blockTag).forEach(block -> keys.add(ForgeRegistries.BLOCKS.getKey(block)));
                     }
                     case ITEM_TAG -> {
                         ResourceLocation location = ResourceLocation.tryParse(key.substring(1));
-                        TagKey<Item> itemTag = TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), location);
-                        ForgeRegistries.ITEMS.tags().getTag(itemTag).forEach(item -> keys.add(ForgeRegistries.ITEMS.getKey(item)));
+                        ITagManager<Item> itemTags = ForgeRegistries.ITEMS.tags();
+                        TagKey<Item> itemTag = itemTags.createTagKey(location);
+                        itemTags.getTag(itemTag).forEach(item -> keys.add(ForgeRegistries.ITEMS.getKey(item)));
                     }
                     case DIRECT, RANDOM -> {
                         ResourceLocation location = ResourceLocation.tryParse(key);
@@ -184,6 +172,24 @@ public class Costs {
                 initialized = true;
             }
             return keys;
+        }
+
+        private static ResourceLocation parseKey(String key) {
+            if (key.startsWith("#")) {
+                return ResourceLocation.tryParse(key.substring(1));
+            } else {
+                return ResourceLocation.tryParse(key);
+            }
+        }
+
+        private static CostSource getSource(String key) {
+            ResourceLocation location = parseKey(key);
+            if (ForgeRegistries.BLOCKS.containsKey(location) || ForgeRegistries.ITEMS.containsKey(location)) return CostSource.DIRECT;
+            ITagManager<Block> blockTags = ForgeRegistries.BLOCKS.tags();
+            if (blockTags.isKnownTagName(blockTags.createTagKey(location))) return CostSource.BLOCK_TAG;
+            ITagManager<Item> itemTags = ForgeRegistries.ITEMS.tags();
+            if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTags.createTagKey(location))) return CostSource.ITEM_TAG;
+            return CostSource.RANDOM;
         }
     }
 

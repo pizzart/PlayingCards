@@ -1,6 +1,7 @@
 {
  "costs": {
     "#minecraft:dirt": 0,
+    "#minecraft:leaves": 0,
     "#minecraft:grass_blocks": 1,
     "#minecraft:buttons": 0,
     "#minecraft:saplings": 1,
@@ -14,6 +15,7 @@
     "#minecraft:dyes": 2,
     "#minecraft:bee_food": 2,
     "#minecraft:fences": 2,
+    "#minecraft:fence_gates": 2,
     "#minecraft:walls": 2,
     "#minecraft:coals": 2,
     "#minecraft:wool": 3,
@@ -39,26 +41,39 @@
     "#minecraft:mineable/pickaxe": 2,
     "#minecraft:mineable/shovel": 1,
     "#minecraft:trim_materials": 5,
+    "#minecraft:skulls": 4,
+
     "#minecraft:copper_ores": 3,
     "minecraft:copper_ingot": 4,
     "minecraft:copper_nugget": 1,
     "minecraft:copper_block": 36,
+
     "#minecraft:iron_ores": 4,
     "minecraft:iron_ingot": 5,
-    "minecraft:iron_nugget": 2,
+    "minecraft:iron_nugget": 1,
     "minecraft:iron_block": 45,
+
     "#minecraft:gold_ores": 6,
     "minecraft:gold_ingot": 8,
+    "minecraft:gold_nugget": 1,
     "minecraft:gold_block": 60,
+
     "#minecraft:diamond_ores": 11,
     "minecraft:diamond": 12,
     "minecraft:diamond_block": 108,
+
     "#minecraft:emerald_ores": 11,
     "minecraft:emerald": 12,
     "minecraft:emerald_block": 108,
+
     "minecraft:netherite_ingot": 20,
     "minecraft:netherite_block": 180,
     "minecraft:ancient_debris": 12,
+
+    "minecraft:ender_pearl": 5,
+    "minecraft:eye_of_ender": 6,
+
+    "#minecraft:enchantable/durability": 3,
     "#minecraft:enchantable/armor": 5,
     "#minecraft:enchantable/weapons": 5
   }

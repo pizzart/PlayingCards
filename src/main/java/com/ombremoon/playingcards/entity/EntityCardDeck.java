@@ -1,8 +1,8 @@
 package com.ombremoon.playingcards.entity;
 
 import com.ombremoon.playingcards.entity.base.EntityStacked;
-import com.ombremoon.playingcards.init.EntityTypes;
-import com.ombremoon.playingcards.init.Items;
+import com.ombremoon.playingcards.registry.EntityTypes;
+import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;

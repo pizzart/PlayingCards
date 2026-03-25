@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.menus;
 
-import com.ombremoon.playingcards.init.MenuTypes;
+import com.ombremoon.playingcards.registry.MenuTypes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,7 +14,7 @@ public class BetBlockMenu extends AbstractContainerMenu {
     private static final int ROWS = 6;
 
     public BetBlockMenu(int pContainerId, Inventory pPlayerInventory) {
-        this(pContainerId, pPlayerInventory, new SimpleContainer(54));
+        this(pContainerId, pPlayerInventory, new SimpleContainer(ROWS * 9));
     }
 
     public BetBlockMenu(int pContainerId, Inventory pPlayerInventory, Container pContainer) {

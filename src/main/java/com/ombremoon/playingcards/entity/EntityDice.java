@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.entity;
 
-import com.ombremoon.playingcards.init.EntityTypes;
+import com.ombremoon.playingcards.registry.EntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

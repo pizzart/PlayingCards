@@ -106,7 +106,7 @@ tasks.named('jar', Jar).configure {
         ])
     }
 
-    finalizedBy 'reobfJar'
+//    finalizedBy 'remapJar'
 }
 
 publishing {
