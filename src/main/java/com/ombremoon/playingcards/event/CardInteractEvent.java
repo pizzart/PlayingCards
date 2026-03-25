@@ -11,7 +11,6 @@ import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class CardInteractEvent {
-
     @SubscribeEvent
     @OnlyIn(Dist.CLIENT)
     public void onLeftClick(InputEvent.MouseButton event) {
@@ -24,7 +23,9 @@ public class CardInteractEvent {
                     if (heldStack.getItem() instanceof ItemCardCovered card) {
                         card.flipCard(heldStack, player);
                         ModNetworking.cardInteract("flipinv");
-//                        event.setCanceled(true);
+                        if (event.isCancelable()) {
+                            event.setCanceled(true);
+                        }
                     }
                 }
             }

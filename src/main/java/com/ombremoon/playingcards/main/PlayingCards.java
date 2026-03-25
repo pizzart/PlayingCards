@@ -3,7 +3,6 @@ package com.ombremoon.playingcards.main;
 import com.ombremoon.playingcards.client.renderer.*;
 import com.ombremoon.playingcards.entity.data.PCDataSerializers;
 import com.ombremoon.playingcards.event.CardInteractEvent;
-import com.ombremoon.playingcards.event.PlayerLoginEventHandler;
 import com.ombremoon.playingcards.network.SyncCostsPacket;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.registry.EntityTypes;
