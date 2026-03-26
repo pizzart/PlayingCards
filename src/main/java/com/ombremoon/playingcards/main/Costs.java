@@ -16,6 +16,7 @@ import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.tags.ITagManager;
 
+import javax.annotation.Nullable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -27,14 +28,14 @@ public class Costs {
     ).apply(instance, Costs::deserialize));
 
     private final Map<ResourceLocation, CostItem> costs;
-    private final Map<ResourceLocation, Integer> cachedItems;
+    private final Map<ResourceLocation, BasicCost> cachedItems;
     public static final Costs COSTS = Empty();
 
     private static Costs Empty() {
         return new Costs(new HashMap<>(), new HashMap<>());
     }
 
-    private Costs(Map<ResourceLocation, CostItem> costs, Map<ResourceLocation, Integer> cachedItems) {
+    private Costs(Map<ResourceLocation, CostItem> costs, Map<ResourceLocation, BasicCost> cachedItems) {
         this.costs = costs;
         this.cachedItems = cachedItems;
     }
@@ -44,8 +45,6 @@ public class Costs {
                 c -> c.key.location,
                 c -> c
         ));
-//        Map<ResourceLocation, Integer> all = new HashMap<>();
-//        costItems.forEach(i -> i.key.ITEMS.forEach(l -> all.put(l, i.value)));
         return new Costs(costItems, new HashMap<>());
     }
 
@@ -68,30 +67,30 @@ public class Costs {
         });
     }
 
-    public int getItemCost(ItemStack itemStack) {
+    @Nullable
+    public BasicCost getItemCost(ItemStack itemStack) {
         ResourceLocation itemLocation = ForgeRegistries.ITEMS.getKey(itemStack.getItem());
         if (cachedItems.get(itemLocation) == null) {
             CostItem i = costs.get(itemLocation);
             if (i != null) {
-                cachedItems.put(itemLocation, i.value);
-                return i.value;
+                BasicCost c = new BasicCost(i.value, i.key.source);
+                cachedItems.put(itemLocation, c);
+                return c;
             }
             Set<ResourceLocation> tags = itemStack.getTags().map(TagKey::location).collect(Collectors.toSet());
             tags.retainAll(costs.keySet());
             if (!tags.isEmpty()) {
                 CostItem costItem = costs.get(tags.stream().findFirst().get());
-                costItem.key.getItems().forEach(r -> cachedItems.put(r, costItem.value));
-                return costItem.value;
+                BasicCost c = new BasicCost(costItem.value, costItem.key.source);
+                costItem.key.getItems().forEach(r -> cachedItems.put(r, c));
+                return c;
             }
         }
-        return cachedItems.getOrDefault(itemLocation, -1);
+        return cachedItems.get(itemLocation);
     }
 
     public void addCostItems(Map<ResourceLocation, CostItem> items) {
         costs.putAll(items);
-//        Map<ResourceLocation, Integer> all = new HashMap<>();
-//        items.forEach(i -> i.key.keys.forEach(l -> all.put(l, i.value)));
-//        allItems.putAll(all);
     }
 
     public void merge(Costs costs) {
@@ -109,11 +108,7 @@ public class Costs {
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Costs JSON"));
     }
 
-//    public static Map<String, Integer> loadMap(JsonElement json) {
-//        return CODEC.parse(JsonOps.INSTANCE, json)
-//                .resultOrPartial(msg -> System.err.println("Failed to map JSON: " + msg))
-//                .orElseThrow(() -> new IllegalArgumentException("Invalid JSON"));
-//    }
+    public record BasicCost(int value, CostSource source) {}
 
     public static class CostItem {
         public CostKey key;
@@ -133,7 +128,6 @@ public class Costs {
 
         public String key;
         public ResourceLocation location;
-//        public List<ResourceLocation> ITEMS;
         private final Set<ResourceLocation> keys;
         private boolean initialized = false;
         public CostSource source;
@@ -189,11 +183,12 @@ public class Costs {
             if (blockTags.isKnownTagName(blockTags.createTagKey(location))) return CostSource.BLOCK_TAG;
             ITagManager<Item> itemTags = ForgeRegistries.ITEMS.tags();
             if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTags.createTagKey(location))) return CostSource.ITEM_TAG;
-            return CostSource.RANDOM;
+            return CostSource.NONE;
         }
     }
 
     public enum CostSource {
+        NONE,
         BLOCK_TAG,
         ITEM_TAG,
         DIRECT,

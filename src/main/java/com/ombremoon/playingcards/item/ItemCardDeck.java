@@ -20,7 +20,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ItemCardDeck extends ItemBase {
-
     public ItemCardDeck() {
         super(new Item.Properties().stacksTo(1));
     }
@@ -28,7 +27,9 @@ public class ItemCardDeck extends ItemBase {
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         CompoundTag nbt = ItemHelper.getNBT(pStack);
-        pTooltipComponents.add(Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY).append(Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")]).withStyle(ChatFormatting.AQUA)));
+        pTooltipComponents.add(
+                Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY).append(
+                        Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")]).withStyle(ChatFormatting.AQUA)));
     }
 
     public void fillItemGroup(CreativeModeTab.Output output) {

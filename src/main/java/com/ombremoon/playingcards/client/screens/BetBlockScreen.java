@@ -35,14 +35,15 @@ public class BetBlockScreen extends AbstractContainerScreen<BetBlockMenu> {
     protected List<Component> getTooltipFromContainerItem(ItemStack pStack) {
         List<Component> tooltip = super.getTooltipFromContainerItem(pStack);
         if (tooltip.isEmpty()) return tooltip;
-        int cost = Costs.COSTS.getItemCost(pStack);
-        if (cost == -1) return tooltip;
-//        MutableComponent value = Component.translatable("cost.value", cost).withStyle(ChatFormatting.GRAY);
-//        if (cost.source().isPresent()) value.append(" (%s)".formatted(cost.source().get()));
-        MutableComponent costTooltip = tooltip.getFirst().copy().append(Component.literal(" $%s".formatted(cost)).withStyle(ChatFormatting.GREEN));
-        tooltip.removeFirst();
-        tooltip.addFirst(costTooltip);
-        tooltip.add(Component.translatable("cost.total").append(": ").withStyle(ChatFormatting.GRAY).append(Component.literal("$%s".formatted(cost * pStack.getCount())).withStyle(ChatFormatting.GREEN)));
+        Costs.BasicCost cost = Costs.COSTS.getItemCost(pStack);
+        if (cost == null) return tooltip;
+        MutableComponent costTooltip = tooltip.get(0).copy().append(Component.literal(" $%s".formatted(cost.value())).withStyle(ChatFormatting.GREEN));
+        if (getMinecraft().options.advancedItemTooltips) {
+            costTooltip.append(Component.literal(" (%s)".formatted(cost.source().name())).withStyle(ChatFormatting.GRAY));
+        }
+        tooltip.remove(0);
+        tooltip.add(0, costTooltip);
+        tooltip.add(1, Component.translatable("cost.total").append(": ").withStyle(ChatFormatting.GRAY).append(Component.literal("$%s".formatted(cost.value() * pStack.getCount())).withStyle(ChatFormatting.DARK_GREEN)));
         return tooltip;
     }
 

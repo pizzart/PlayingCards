@@ -43,7 +43,7 @@ public class CardHelper {
 
     public static int getCardColor(int id) {
         return switch (id % 4) {
-            case 0 -> -16382168;
+            case 0 -> -15788966;
             case 1 -> -11079763;
             case 2 -> -1726935;
             case 3 -> -906910;

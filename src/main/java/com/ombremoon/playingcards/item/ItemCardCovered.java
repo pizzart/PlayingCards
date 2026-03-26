@@ -6,6 +6,7 @@ import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
 import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
+import com.ombremoon.playingcards.util.ReferenceUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -27,7 +28,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ItemCardCovered extends ItemBase {
-
     public ItemCardCovered() {
         super(new Properties().stacksTo(1));
     }
@@ -60,8 +60,7 @@ public class ItemCardCovered extends ItemBase {
 
     @Override
     public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) {
-        if (pLevel.getGameTime() % 60 == 0) {
-
+        if (pLevel.getGameTime() % 100 == 0) {
             if (pEntity instanceof Player player) {
                 BlockPos pos = player.blockPosition();
 
@@ -113,6 +112,7 @@ public class ItemCardCovered extends ItemBase {
                         EntityCard cardDeck = new EntityCard(world, pContext.getClickLocation(), pContext.getRotation(), nbt.getByte("SkinID"), deckID, nbt.getBoolean("Covered"), (byte) pContext.getItemInHand().getDamageValue());
                         world.addFreshEntity(cardDeck);
                         pContext.getItemInHand().shrink(1);
+                        ReferenceUtil.addReference(closeDeck, cardDeck);
 
                         return InteractionResult.SUCCESS;
                     }

@@ -1,75 +1,26 @@
 plugins {
-//    id 'eclipse'
     id 'java'
     id 'idea'
     id 'maven-publish'
     id 'dev.architectury.loom' version "1.13-SNAPSHOT"
-//    id 'net.minecraftforge.gradle' version '[7.0.11,8.0)'
-//    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-//    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = mod_version
 group = mod_group_id
 base.archivesName = mod_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+compileJava   {
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
+}
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
-//minecraft {
-//    runs {
-//        configureEach {
-//            workingDir.convention layout.projectDirectory.dir('run')
-//
-//            systemProperty 'forge.logging.markers', 'REGISTRIES'
-//
-//            systemProperty 'forge.logging.console.level', 'debug'
-//
-//            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
-//
-//            //args "-mixin.config=${mod_id}.mixins.json"
-//        }
-//
-//        register('client') {
-//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
-//        }
-//
-//        register('server') {
-//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
-//            args '--nogui'
-//        }
-//
-//        register('gameTestServer') {
-//            systemProperty 'forge.enabledGameTestNamespaces', mod_id
-//        }
-//
-//        register('data') {
-//            workingDir = layout.projectDirectory.dir('run-data')
-//
-//            args '--mod', mod_id, '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
-//        }
-//    }
-//}
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-//    minecraft.mavenizer(it)
-//    maven fg.forgeMaven
-//    maven fg.minecraftLibsMaven
-//    exclusiveContent {
-//        forRepository {
-//            maven {
-//                name = 'Sponge'
-//                url = 'https://repo.spongepowered.org/repository/maven-public'
-//            }
-//        }
-//        filter {
-//            includeGroupAndSubgroups('org.spongepowered')
-//        }
-//    }
-//    mavenCentral()
-//    mavenLocal()
 }
 
 dependencies {

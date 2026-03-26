@@ -23,6 +23,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.NetworkHooks;
 
 import java.lang.ref.WeakReference;
@@ -34,8 +36,6 @@ public class EntityCard extends EntityStacked {
     private static final EntityDataAccessor<Byte> SKIN_ID = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Optional<UUID>> DECK_UUID = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Boolean> COVERED = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.BOOLEAN);
-
-    private WeakReference<EntityCardDeck> deck = null;
 
     public EntityCard(EntityType<? extends EntityCard> type, Level world) {
         super(type, world);
@@ -51,11 +51,6 @@ public class EntityCard extends EntityStacked {
         this.entityData.set(DECK_UUID, Optional.of(deckUUID));
         this.entityData.set(COVERED, covered);
         setCustomNameVisible(!covered);
-
-        if (!world.isClientSide()) {
-            ServerLevel serverLevel = (ServerLevel) world;
-            this.deck = new WeakReference<>((EntityCardDeck) serverLevel.getEntity(deckUUID));
-        }
     }
 
     public float getRotation() {
@@ -84,8 +79,7 @@ public class EntityCard extends EntityStacked {
         ItemHelper.getNBT(card).putBoolean("Covered", this.entityData.get(COVERED));
 
         if (!level().isClientSide()) {
-            boolean added = player.getInventory().add(player.getInventory().getSlotWithRemainingSpace(card), card);
-            if (!added) ItemHelper.spawnStackAtEntity(level(), player, card);
+            ItemHelper.addStackOrSpawn(level(), player, card);
         }
 
         removeFromTop();
@@ -96,21 +90,13 @@ public class EntityCard extends EntityStacked {
     public void tick() {
         super.tick();
 
-        if (!level().isClientSide()) {
-            if (deck == null) {
-                if (level().getGameTime() % 20 == 0) {
-                    EntityCardDeck d = (EntityCardDeck) ((ServerLevel) level()).getEntity(getDeckUUID());
-                    if (d != null) this.deck = new WeakReference<>(d);
-                    else {
-                        discard();
-                        super.onRemovedFromWorld();
-                    }
-                }
-            } else if (deck.get() == null) {
-                discard();
-                super.onRemovedFromWorld();
-            }
-        }
+//        if (level() instanceof ServerLevel sl && sl.getGameTime() % 60 == 0) {
+//            EntityCardDeck d = (EntityCardDeck) sl.getEntity(getDeckUUID());
+//            if (d == null) {
+//                discard();
+//                super.onRemovedFromWorld();
+//            }
+//        }
     }
 
     @Override

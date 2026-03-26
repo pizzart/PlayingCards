@@ -66,7 +66,7 @@ public class Items {
 
     //public static final RegistryObject<Item> DICE_WHITE = ITEMS.register("dice_white", ItemDice::new);
 
-    public static void init (IEventBus modEventBus) {
+    public static void init(IEventBus modEventBus) {
 //        BLOCKS.getEntries().forEach(r -> ITEMS.register(r.getId().getPath(), () -> new BlockItemBase(r.get())));
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
