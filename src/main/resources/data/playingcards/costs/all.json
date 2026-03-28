@@ -53,6 +53,10 @@
     "minecraft:slime_block": 40,
     "minecraft:scute": 12,
     "minecraft:shulker_shell": 5,
+    "minecraft:bone": 2,
+    "minecraft:string": 2,
+    "minecraft:snowball": 0,
+    "minecraft:spider_eye": 2,
 
     "minecraft:gunpowder": 2,
     "#minecraft:sand": 1,

@@ -14,7 +14,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -23,25 +22,27 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.NetworkHooks;
 
-import java.lang.ref.WeakReference;
 import java.util.Optional;
 import java.util.UUID;
 
 public class EntityCard extends EntityStacked {
-    private static final EntityDataAccessor<Float> ROTATION = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Byte> SKIN_ID = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.BYTE);
-    private static final EntityDataAccessor<Optional<UUID>> DECK_UUID = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.OPTIONAL_UUID);
-    private static final EntityDataAccessor<Boolean> COVERED = SynchedEntityData.defineId(EntityCard.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> ROTATION = SynchedEntityData.defineId(EntityCard.class,
+            EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Byte> SKIN_ID = SynchedEntityData.defineId(EntityCard.class,
+            EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Optional<UUID>> DECK_UUID = SynchedEntityData.defineId(EntityCard.class,
+            EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Boolean> COVERED = SynchedEntityData.defineId(EntityCard.class,
+            EntityDataSerializers.BOOLEAN);
 
     public EntityCard(EntityType<? extends EntityCard> type, Level world) {
         super(type, world);
     }
 
-    public EntityCard(Level world, Vec3 position, float rotation, byte skinID, UUID deckUUID, boolean covered, byte firstCardID) {
+    public EntityCard(Level world, Vec3 position, float rotation, byte skinID, UUID deckUUID, boolean covered,
+            byte firstCardID) {
         super(EntityTypes.CARD.get(), world, position);
 
         createStack();
@@ -71,7 +72,8 @@ public class EntityCard extends EntityStacked {
 
     private void takeCard(Player player) {
         ItemStack card = new ItemStack(Items.CARD.get());
-        if (this.entityData.get(COVERED)) card = new ItemStack(Items.CARD_COVERED.get());
+        if (this.entityData.get(COVERED))
+            card = new ItemStack(Items.CARD_COVERED.get());
 
         card.setDamageValue(getTopStackID());
         ItemHelper.getNBT(card).putUUID("UUID", getDeckUUID());
@@ -83,20 +85,21 @@ public class EntityCard extends EntityStacked {
         }
 
         removeFromTop();
-        if (getStackAmount() <= 0) discard();
+        if (getStackAmount() <= 0)
+            discard();
     }
 
     @Override
     public void tick() {
         super.tick();
 
-//        if (level() instanceof ServerLevel sl && sl.getGameTime() % 60 == 0) {
-//            EntityCardDeck d = (EntityCardDeck) sl.getEntity(getDeckUUID());
-//            if (d == null) {
-//                discard();
-//                super.onRemovedFromWorld();
-//            }
-//        }
+        // if (level() instanceof ServerLevel sl && sl.getGameTime() % 60 == 0) {
+        // EntityCardDeck d = (EntityCardDeck) sl.getEntity(getDeckUUID());
+        // if (d == null) {
+        // discard();
+        // super.onRemovedFromWorld();
+        // }
+        // }
     }
 
     @Override
@@ -107,8 +110,10 @@ public class EntityCard extends EntityStacked {
                 addToTop((byte) stack.getDamageValue());
                 stack.shrink(1);
             } else if (level().isClientSide())
-                ChatHelper.showActionBarMessage(Component.translatable("message.stack_full").withStyle(ChatFormatting.RED));
-        } else takeCard(pPlayer);
+                ChatHelper.showActionBarMessage(
+                        Component.translatable("message.stack_full").withStyle(ChatFormatting.RED));
+        } else
+            takeCard(pPlayer);
 
         return InteractionResult.SUCCESS;
     }

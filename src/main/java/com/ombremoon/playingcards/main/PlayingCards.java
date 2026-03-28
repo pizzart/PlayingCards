@@ -3,6 +3,7 @@ package com.ombremoon.playingcards.main;
 import com.ombremoon.playingcards.client.renderer.*;
 import com.ombremoon.playingcards.entity.data.PCDataSerializers;
 import com.ombremoon.playingcards.event.CardInteractEvent;
+import com.ombremoon.playingcards.event.RenderPlayerHandler;
 import com.ombremoon.playingcards.network.SyncCostsPacket;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.registry.EntityTypes;
@@ -28,7 +29,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod(PCReference.MOD_ID)
-@Mod.EventBusSubscriber(bus=Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class PlayingCards {
     public PlayingCards(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
@@ -40,6 +41,7 @@ public class PlayingCards {
         MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
         MinecraftForge.EVENT_BUS.addListener(this::onDatapackSync);
         MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
+        MinecraftForge.EVENT_BUS.register(RenderPlayerHandler.class);
         MinecraftForge.EVENT_BUS.register(this);
         EntityDataSerializers.registerSerializer(PCDataSerializers.STACK);
     }
@@ -60,7 +62,7 @@ public class PlayingCards {
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         ModNetworking.registerPackets();
         MinecraftForge.EVENT_BUS.register(new CardInteractEvent());
-//        MinecraftForge.EVENT_BUS.register(new PlayerLoginEventHandler());
+        // MinecraftForge.EVENT_BUS.register(new PlayerLoginEventHandler());
     }
 
     private void onServerSetup(final FMLDedicatedServerSetupEvent event) {
@@ -84,17 +86,16 @@ public class PlayingCards {
         for (ServerPlayer player : event.getPlayers()) {
             ModNetworking.sendToPlayer(new SyncCostsPacket(Costs.COSTS), player);
         }
-//        if (event.getPlayer() != null) {
-//            // single player
-//        } else {
-//        }
+        // if (event.getPlayer() != null) {
+        // // single player
+        // } else {
+        // }
     }
 
     private void onClientSetup(final FMLClientSetupEvent event) {
         ModelOverrides.init();
 
         event.enqueueWork(
-                () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new)
-        );
+                () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new));
     }
 }

@@ -2,7 +2,6 @@ package com.ombremoon.playingcards.item;
 
 import com.ombremoon.playingcards.entity.EntityCardDeck;
 import com.ombremoon.playingcards.item.base.ItemBase;
-import com.ombremoon.playingcards.main.PCReference;
 import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;
@@ -25,16 +24,19 @@ public class ItemCardDeck extends ItemBase {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         CompoundTag nbt = ItemHelper.getNBT(pStack);
+        byte skinId = nbt.getByte("SkinID");
         pTooltipComponents.add(
-                Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY).append(
-                        Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")]).withStyle(ChatFormatting.AQUA)));
+                Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY)
+                        .append(CardHelper.getSkinNameColored(skinId)));
+        pTooltipComponents.add(Component.translatable("card.deck_size", CardHelper.getDeckSize(skinId))
+                .withStyle(ChatFormatting.GRAY));
     }
 
     public void fillItemGroup(CreativeModeTab.Output output) {
         for (byte colorID = 0; colorID < CardHelper.CARD_SKIN_NAMES.length; colorID++) {
-
             ItemStack stack = new ItemStack(this);
             CompoundTag nbt = ItemHelper.getNBT(stack);
 
@@ -48,7 +50,8 @@ public class ItemCardDeck extends ItemBase {
         Level world = pContext.getLevel();
         if (!world.isClientSide) {
             CompoundTag nbt = ItemHelper.getNBT(pContext.getItemInHand());
-            EntityCardDeck cardDeck = new EntityCardDeck(world, pContext.getClickLocation(), pContext.getRotation(), nbt.getByte("SkinID"));
+            EntityCardDeck cardDeck = new EntityCardDeck(world, pContext.getClickLocation(), pContext.getRotation(),
+                    nbt.getByte("SkinID"));
             world.addFreshEntity(cardDeck);
             pContext.getItemInHand().shrink(1);
             return InteractionResult.SUCCESS;

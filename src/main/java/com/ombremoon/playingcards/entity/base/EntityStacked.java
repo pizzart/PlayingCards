@@ -1,7 +1,6 @@
 package com.ombremoon.playingcards.entity.base;
 
 import com.ombremoon.playingcards.entity.data.PCDataSerializers;
-import com.ombremoon.playingcards.main.PCReference;
 import com.ombremoon.playingcards.util.ArrayHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -14,10 +13,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public abstract class EntityStacked extends Entity {
+    public static final byte MAX_STACK_SIZE = Byte.MAX_VALUE;
 
-    public static final byte MAX_STACK_SIZE = 52;
-
-    protected static final EntityDataAccessor<Byte[]> STACK = SynchedEntityData.defineId(EntityStacked.class, PCDataSerializers.STACK);
+    protected static final EntityDataAccessor<Byte[]> STACK = SynchedEntityData.defineId(EntityStacked.class,
+            PCDataSerializers.STACK);
 
     public EntityStacked(EntityType<? extends EntityStacked> type, Level world) {
         super(type, world);
@@ -38,7 +37,6 @@ public abstract class EntityStacked extends Entity {
     }
 
     public byte getIDAt(int index) {
-
         if (index >= 0 && index < getStackAmount()) {
             return this.entityData.get(STACK)[index];
         }
@@ -52,12 +50,10 @@ public abstract class EntityStacked extends Entity {
         for (int index = 0; index < newStack.length; index++) {
             newStack[index] = this.entityData.get(STACK)[index];
         }
-
         this.entityData.set(STACK, newStack);
     }
 
     public void addToTop(byte id) {
-
         Byte[] newStack = new Byte[getStackAmount() + 1];
 
         for (int index = 0; index < getStackAmount(); index++) {
@@ -75,7 +71,6 @@ public abstract class EntityStacked extends Entity {
     }
 
     public void shuffleStack() {
-
         Byte[] newStack = new Byte[getStackAmount()];
 
         for (int index = 0; index < getStackAmount(); index++) {
@@ -109,7 +104,8 @@ public abstract class EntityStacked extends Entity {
         double size = 0.2D;
         double addAmount = 0.0045D;
 
-        setBoundingBox(new AABB(pos.x - size, pos.y, pos.z - size, pos.x + size, pos.y + 0.03D + (addAmount * getStackAmount()), pos.z + size));
+        setBoundingBox(new AABB(pos.x - size, pos.y, pos.z - size, pos.x + size,
+                pos.y + 0.03D + (addAmount * getStackAmount()), pos.z + size));
     }
 
     public abstract void moreData();

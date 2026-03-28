@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -33,29 +34,12 @@ public class ItemCardCovered extends ItemBase {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         CompoundTag nbt = ItemHelper.getNBT(pStack);
-        pTooltipComponents.add(Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY).append(Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")]).withStyle(ChatFormatting.AQUA)));
-    }
-
-    public void flipCard(ItemStack heldItem, LivingEntity entity) {
-        if (entity instanceof Player player) {
-            if (heldItem.getItem() instanceof ItemCardCovered) {
-                CompoundTag heldNBT = ItemHelper.getNBT(heldItem);
-
-                Item nextCard = Items.CARD.get();
-                if (!heldNBT.getBoolean("Covered")) nextCard = Items.CARD_COVERED.get();
-
-                ItemStack newCard = new ItemStack(nextCard);
-                newCard.setDamageValue(heldItem.getDamageValue());
-
-                ItemHelper.getNBT(newCard).putUUID("UUID", heldNBT.getUUID("UUID"));
-                ItemHelper.getNBT(newCard).putByte("SkinID", heldNBT.getByte("SkinID"));
-                ItemHelper.getNBT(newCard).putBoolean("Covered", !heldNBT.getBoolean("Covered"));
-
-                player.setItemInHand(InteractionHand.MAIN_HAND, newCard);
-            }
-        }
+        pTooltipComponents.add(Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY)
+                .append(Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")])
+                        .withStyle(ChatFormatting.AQUA)));
     }
 
     @Override
@@ -73,7 +57,9 @@ public class ItemCardCovered extends ItemBase {
                         return;
                     }
 
-                    List<EntityCardDeck> closeDecks = pLevel.getEntitiesOfClass(EntityCardDeck.class, new AABB(pos.getX() - 20, pos.getY() - 20, pos.getZ() - 20, pos.getX() + 20, pos.getY() + 20, pos.getZ() + 20));
+                    List<EntityCardDeck> closeDecks = pLevel.getEntitiesOfClass(EntityCardDeck.class,
+                            new AABB(pos.getX() - 20, pos.getY() - 20, pos.getZ() - 20, pos.getX() + 20,
+                                    pos.getY() + 20, pos.getZ() + 20));
 
                     boolean found = false;
 
@@ -100,7 +86,9 @@ public class ItemCardCovered extends ItemBase {
         if (player != null) {
             if (!player.isCrouching()) {
                 BlockPos pos = pContext.getClickedPos();
-                List<EntityCardDeck> closeDecks = pContext.getLevel().getEntitiesOfClass(EntityCardDeck.class, new AABB(pos.getX() - 8, pos.getY() - 8, pos.getZ() - 8, pos.getX() + 8, pos.getY() + 8, pos.getZ() + 8));
+                List<EntityCardDeck> closeDecks = pContext.getLevel().getEntitiesOfClass(EntityCardDeck.class,
+                        new AABB(pos.getX() - 8, pos.getY() - 8, pos.getZ() - 8, pos.getX() + 8, pos.getY() + 8,
+                                pos.getZ() + 8));
 
                 CompoundTag nbt = ItemHelper.getNBT(pContext.getItemInHand());
 
@@ -109,7 +97,9 @@ public class ItemCardCovered extends ItemBase {
                 for (EntityCardDeck closeDeck : closeDecks) {
                     if (closeDeck.getUUID().equals(deckID)) {
                         Level world = pContext.getLevel();
-                        EntityCard cardDeck = new EntityCard(world, pContext.getClickLocation(), pContext.getRotation(), nbt.getByte("SkinID"), deckID, nbt.getBoolean("Covered"), (byte) pContext.getItemInHand().getDamageValue());
+                        EntityCard cardDeck = new EntityCard(world, pContext.getClickLocation(), pContext.getRotation(),
+                                nbt.getByte("SkinID"), deckID, nbt.getBoolean("Covered"),
+                                (byte) pContext.getItemInHand().getDamageValue());
                         world.addFreshEntity(cardDeck);
                         pContext.getItemInHand().shrink(1);
                         ReferenceUtil.addReference(closeDeck, cardDeck);
