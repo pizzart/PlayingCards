@@ -14,7 +14,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -28,18 +27,27 @@ public class CardHelper {
 
     public static void renderItem(ItemStack stack, Level level, double offsetX, double offsetY, double offsetZ,
             PoseStack matrixStack, MultiBufferSource buffer, int combinedLight) {
+        renderItem(stack, level, offsetX, offsetY, offsetZ, matrixStack, buffer, combinedLight, false);
+    }
+
+    public static void renderItem(ItemStack stack, Level level, double offsetX, double offsetY, double offsetZ,
+            PoseStack matrixStack, MultiBufferSource buffer, int combinedLight, boolean highlight) {
         matrixStack.pushPose();
         matrixStack.translate(offsetX, offsetY, offsetZ);
         var renderer = Minecraft.getInstance().getItemRenderer();
         BakedModel model = renderer.getModel(stack, level, null, 0);
         renderer.render(stack, ItemDisplayContext.GROUND, false, matrixStack, buffer, combinedLight,
-                OverlayTexture.NO_OVERLAY, model);
+                highlight
+                        ? OverlayTexture
+                                .pack(OverlayTexture.u((float) Math.sin(level.getGameTime() / 2) * 0.5f + 0.5f), 10)
+                        : OverlayTexture.NO_OVERLAY,
+                model);
         matrixStack.popPose();
     }
 
-    public static void flipCard(Slot slot, LivingEntity entity) {
-        if (entity instanceof Player) {
-            ItemStack heldItem = slot.getItem();
+    public static void flipCard(int slotId, LivingEntity entity) {
+        if (entity instanceof Player player) {
+            ItemStack heldItem = player.getInventory().getItem(slotId);
             if (heldItem.getItem() instanceof ItemCardCovered) {
                 CompoundTag heldNBT = ItemHelper.getNBT(heldItem);
 
@@ -51,13 +59,13 @@ public class CardHelper {
                 ItemHelper.getNBT(newCard).putByte("SkinID", heldNBT.getByte("SkinID"));
                 ItemHelper.getNBT(newCard).putBoolean("Covered", !heldNBT.getBoolean("Covered"));
 
-                slot.set(newCard);
+                player.getInventory().setItem(slotId, newCard);
             }
         }
     }
 
     public static void flipCardInMainHand(Player player) {
-        flipCard((Slot) player.getSlot(player.getInventory().selected), player);
+        flipCard(player.getInventory().selected, player);
     }
 
     public static int getDeckSize(int skinId) {
@@ -78,7 +86,7 @@ public class CardHelper {
         return switch (skinId) {
             case 0 -> -13461821;
             case 1 -> -3006916;
-            case 2 -> -16777216;
+            case 2 -> -6710887;
             case 3 -> -4299656;
             default -> 0;
         };
@@ -104,7 +112,7 @@ public class CardHelper {
             default -> String.valueOf(typeID); // yes, 99 is possible
         };
         if (isCardTwoSuits(id)) {
-            int c = (id / 2) % 2;
+            int c = id % 2;
             String color = BASIC_COLORS[c];
             return Component.translatable(color).append(" ").append(Component.translatable(type));
         } else {
@@ -116,6 +124,7 @@ public class CardHelper {
         }
     }
 
+    // alternates between 4 (spades, clubs, diamonds, hearts, spades, ...)
     public static int getFourSuitColor(int id) {
         return switch (id % 4) {
             case 0 -> -13479741;
@@ -126,9 +135,10 @@ public class CardHelper {
         };
     }
 
+    // alternates between 2 (black, red, black, ...)
     public static int getTwoSuitColor(int id) {
-        return switch (id / 2 % 2) {
-            case 0 -> -16777216;
+        return switch (id % 2) {
+            case 0 -> -6710887;
             case 1 -> -65536;
             default -> -1;
         };

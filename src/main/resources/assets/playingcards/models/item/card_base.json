@@ -1,5 +1,6 @@
 {
 	"credit": "Made with Blockbench",
+  "render_type": "minecraft:cutout_mipped",
 	"textures": {
 		"0": "playingcards:item/cards/card_ace_spades",
 		"1": "playingcards:item/cards/card_cover_unknown",

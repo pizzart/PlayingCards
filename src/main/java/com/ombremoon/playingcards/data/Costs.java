@@ -1,18 +1,15 @@
-package com.ombremoon.playingcards.main;
+package com.ombremoon.playingcards.data;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.tags.ITagManager;
 
@@ -24,8 +21,8 @@ public class Costs {
     public static final Codec<Costs> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.unboundedMap(CostKey.CODEC, Codec.INT)
                     .fieldOf("costs")
-                    .forGetter(Costs::serialize)
-    ).apply(instance, Costs::deserialize));
+                    .forGetter(Costs::serialize))
+            .apply(instance, Costs::deserialize));
 
     private final Map<ResourceLocation, CostItem> costs;
     private final Map<ResourceLocation, BasicCost> cachedItems;
@@ -41,29 +38,30 @@ public class Costs {
     }
 
     private static Costs deserialize(Map<CostKey, Integer> raw) {
-        Map<ResourceLocation, CostItem> costItems = raw.entrySet().stream().map(e -> new CostItem(e.getKey(), e.getValue())).collect(Collectors.toMap(
-                c -> c.key.location,
-                c -> c
-        ));
+        Map<ResourceLocation, CostItem> costItems = raw.entrySet().stream()
+                .map(e -> new CostItem(e.getKey(), e.getValue())).collect(Collectors.toMap(
+                        c -> c.key.location,
+                        c -> c));
         return new Costs(costItems, new HashMap<>());
     }
 
     private Map<CostKey, Integer> serialize() {
         return costs.entrySet().stream().collect(Collectors.toMap(
                 i -> i.getValue().key,
-                i -> i.getValue().value
-        ));
+                i -> i.getValue().value));
     }
 
     public void addMissingRandom(long seed) {
         RandomSource random = RandomSource.create(seed);
         ForgeRegistries.BLOCKS.tags().forEach(r -> {
             ResourceLocation location = r.getKey().location();
-            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM), random.nextIntBetweenInclusive(1, 5)));
+            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM),
+                    random.nextIntBetweenInclusive(1, 5)));
         });
         ForgeRegistries.BLOCKS.tags().forEach(r -> {
             ResourceLocation location = r.getKey().location();
-            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM), random.nextIntBetweenInclusive(1, 5)));
+            costs.putIfAbsent(location, new CostItem(new CostKey("#" + location, location, CostSource.RANDOM),
+                    random.nextIntBetweenInclusive(1, 5)));
         });
     }
 
@@ -108,7 +106,8 @@ public class Costs {
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Costs JSON"));
     }
 
-    public record BasicCost(int value, CostSource source) {}
+    public record BasicCost(int value, CostSource source) {
+    }
 
     public static class CostItem {
         public CostKey key;
@@ -123,8 +122,7 @@ public class Costs {
     public static class CostKey {
         public static final Codec<CostKey> CODEC = Codec.STRING.xmap(
                 CostKey::new,
-                k -> k.key
-        );
+                k -> k.key);
 
         public String key;
         public ResourceLocation location;
@@ -178,11 +176,14 @@ public class Costs {
 
         private static CostSource getSource(String key) {
             ResourceLocation location = parseKey(key);
-            if (ForgeRegistries.BLOCKS.containsKey(location) || ForgeRegistries.ITEMS.containsKey(location)) return CostSource.DIRECT;
+            if (ForgeRegistries.BLOCKS.containsKey(location) || ForgeRegistries.ITEMS.containsKey(location))
+                return CostSource.DIRECT;
             ITagManager<Block> blockTags = ForgeRegistries.BLOCKS.tags();
-            if (blockTags.isKnownTagName(blockTags.createTagKey(location))) return CostSource.BLOCK_TAG;
+            if (blockTags.isKnownTagName(blockTags.createTagKey(location)))
+                return CostSource.BLOCK_TAG;
             ITagManager<Item> itemTags = ForgeRegistries.ITEMS.tags();
-            if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTags.createTagKey(location))) return CostSource.ITEM_TAG;
+            if (ForgeRegistries.ITEMS.tags().isKnownTagName(itemTags.createTagKey(location)))
+                return CostSource.ITEM_TAG;
             return CostSource.NONE;
         }
     }

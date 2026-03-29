@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 public abstract class EntityStacked extends Entity {
     public static final byte MAX_STACK_SIZE = Byte.MAX_VALUE;
+    public static final byte MAX_CARD_VALUE = 54;
 
     protected static final EntityDataAccessor<Byte[]> STACK = SynchedEntityData.defineId(EntityStacked.class,
             PCDataSerializers.STACK);

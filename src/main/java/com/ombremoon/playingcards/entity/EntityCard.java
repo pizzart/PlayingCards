@@ -1,5 +1,6 @@
 package com.ombremoon.playingcards.entity;
 
+import com.ombremoon.playingcards.client.Sounds;
 import com.ombremoon.playingcards.entity.base.EntityStacked;
 import com.ombremoon.playingcards.registry.EntityTypes;
 import com.ombremoon.playingcards.registry.Items;
@@ -82,6 +83,8 @@ public class EntityCard extends EntityStacked {
 
         if (!level().isClientSide()) {
             ItemHelper.addStackOrSpawn(level(), player, card);
+        } else {
+            Sounds.playFlipSound(level(), getX(), getY(), getZ());
         }
 
         removeFromTop();

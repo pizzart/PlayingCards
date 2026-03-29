@@ -4,6 +4,7 @@ import com.ombremoon.playingcards.client.renderer.*;
 import com.ombremoon.playingcards.entity.data.PCDataSerializers;
 import com.ombremoon.playingcards.event.CardInteractEvent;
 import com.ombremoon.playingcards.event.RenderPlayerHandler;
+import com.ombremoon.playingcards.gamerules.CardGameRules;
 import com.ombremoon.playingcards.network.SyncCostsPacket;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.registry.EntityTypes;
@@ -11,6 +12,9 @@ import com.ombremoon.playingcards.registry.MenuTypes;
 import com.ombremoon.playingcards.registry.ModelOverrides;
 import com.ombremoon.playingcards.network.ModNetworking;
 import com.ombremoon.playingcards.client.screens.BetBlockScreen;
+import com.ombremoon.playingcards.data.Costs;
+import com.ombremoon.playingcards.event.CostsReloadHandler;
+
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.server.MinecraftServer;
@@ -41,13 +45,13 @@ public class PlayingCards {
         MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
         MinecraftForge.EVENT_BUS.addListener(this::onDatapackSync);
         MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
-        MinecraftForge.EVENT_BUS.register(RenderPlayerHandler.class);
         MinecraftForge.EVENT_BUS.register(this);
+        CardGameRules.init();
         EntityDataSerializers.registerSerializer(PCDataSerializers.STACK);
     }
 
     private void addReloadListeners(AddReloadListenerEvent event) {
-        event.addListener(new CostsReloadListener());
+        event.addListener(new CostsReloadHandler());
     }
 
     private void addEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -62,7 +66,6 @@ public class PlayingCards {
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         ModNetworking.registerPackets();
         MinecraftForge.EVENT_BUS.register(new CardInteractEvent());
-        // MinecraftForge.EVENT_BUS.register(new PlayerLoginEventHandler());
     }
 
     private void onServerSetup(final FMLDedicatedServerSetupEvent event) {
@@ -86,15 +89,12 @@ public class PlayingCards {
         for (ServerPlayer player : event.getPlayers()) {
             ModNetworking.sendToPlayer(new SyncCostsPacket(Costs.COSTS), player);
         }
-        // if (event.getPlayer() != null) {
-        // // single player
-        // } else {
-        // }
     }
 
     private void onClientSetup(final FMLClientSetupEvent event) {
         ModelOverrides.init();
 
+        MinecraftForge.EVENT_BUS.register(RenderPlayerHandler.class);
         event.enqueueWork(
                 () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new));
     }

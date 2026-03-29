@@ -11,7 +11,7 @@ public class CommonClass {
         MenuTypes.init(modEventBus);
         EntityTypes.init(modEventBus);
         BlockEntityTypes.init(modEventBus);
-        Recipes.init(modEventBus);
+        // Recipes.init(modEventBus);
     }
 
     public static ResourceLocation customLocation(String name) {

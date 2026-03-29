@@ -65,6 +65,9 @@
 		{"predicate": {"value": 48}, "model": "playingcards:item/card_king_spades"},
 		{"predicate": {"value": 49}, "model": "playingcards:item/card_king_clubs"},
 		{"predicate": {"value": 50}, "model": "playingcards:item/card_king_diamonds"},
-		{"predicate": {"value": 51}, "model": "playingcards:item/card_king_hearts"}
+		{"predicate": {"value": 51}, "model": "playingcards:item/card_king_hearts"},
+
+		{"predicate": {"value": 52}, "model": "playingcards:item/card_joker_black"},
+		{"predicate": {"value": 53}, "model": "playingcards:item/card_joker_red"}
 	]
 }

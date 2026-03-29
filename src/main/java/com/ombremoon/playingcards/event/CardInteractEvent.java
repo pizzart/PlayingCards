@@ -30,7 +30,7 @@ public class CardInteractEvent {
                 Slot slot = s.getSlotUnderMouse();
                 if (slot != null
                         && slot.getItem().getItem() instanceof ItemCardCovered) {
-                    CardHelper.flipCard(slot, player);
+                    CardHelper.flipCard(slot.getSlotIndex(), player);
                     ModNetworking.cardInteract(slot.getSlotIndex());
                     if (event.isCancelable()) {
                         event.setCanceled(true);

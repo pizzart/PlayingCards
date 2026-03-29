@@ -1,6 +1,11 @@
 package com.ombremoon.playingcards.entity;
 
+import java.util.Optional;
+import java.util.UUID;
+
+import com.ombremoon.playingcards.client.Sounds;
 import com.ombremoon.playingcards.entity.base.EntityStacked;
+import com.ombremoon.playingcards.item.ItemCardCovered;
 import com.ombremoon.playingcards.registry.EntityTypes;
 import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.util.CardHelper;
@@ -28,6 +33,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 public class EntityCardDeck extends EntityStacked {
+    private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData
+            .defineId(EntityCardDeck.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Float> ROTATION = SynchedEntityData.defineId(EntityCardDeck.class,
             EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> SKIN_ID = SynchedEntityData.defineId(EntityCardDeck.class,
@@ -46,6 +53,7 @@ public class EntityCardDeck extends EntityStacked {
 
         this.entityData.set(ROTATION, rotation);
         this.entityData.set(SKIN_ID, skinID);
+        this.entityData.set(OWNER_UUID, Optional.empty());
     }
 
     public float getRotation() {
@@ -56,20 +64,29 @@ public class EntityCardDeck extends EntityStacked {
         return this.entityData.get(SKIN_ID);
     }
 
+    public UUID getOwnerUUID() {
+        return this.entityData.get(OWNER_UUID).isPresent() ? this.entityData.get(OWNER_UUID).get() : null;
+    }
+
     private void createAndFillDeck(int cards) {
         Byte[] newStack = new Byte[cards];
-        // kind of hacky, will add an array/map if more are needed
-        if (cards == 36) {
-            for (byte index = 0; index < 4; index++) {
-                newStack[index] = index;
-            }
-            for (byte index = 20; index < cards; index++) {
-                newStack[index] = index;
-            }
-        } else {
-            for (byte index = 0; index < cards; index++) {
-                newStack[index] = index;
-            }
+        switch (cards) {
+            case 36:
+                int skipStart = 4;
+                int skipEnd = 20;
+                int missingCards = skipEnd - skipStart;
+                for (int index = 0; index < cards + missingCards; index++) {
+                    if (index >= skipStart && index < skipEnd)
+                        continue;
+                    int cardIdx = index >= skipEnd ? index - missingCards : index;
+                    newStack[cardIdx] = (byte) (index % MAX_CARD_VALUE);
+                }
+                break;
+            default:
+                for (int index = 0; index < cards; index++) {
+                    newStack[index] = (byte) (index % MAX_CARD_VALUE);
+                }
+                break;
         }
 
         this.entityData.set(STACK, newStack);
@@ -78,11 +95,29 @@ public class EntityCardDeck extends EntityStacked {
     @Override
     public InteractionResult interact(Player pPlayer, InteractionHand pHand) {
         if (pHand == InteractionHand.MAIN_HAND) {
-            ItemStack item = pPlayer.getItemInHand(pHand);
-            CompoundTag nbt = item.getTag();
-            if (nbt.hasUUID("UUID") && nbt.getUUID("UUID") == getUUID()
+            ItemStack stack = pPlayer.getItemInHand(pHand);
+            CompoundTag nbt = stack.getTag();
+            if (stack.getItem() instanceof ItemCardCovered && nbt != null && nbt.hasUUID("UUID")
+                    && nbt.getUUID("UUID").equals(getUUID())
                     && getStackAmount() < CardHelper.getDeckSize(getSkinID())) {
-                addToTop((byte) item.getDamageValue());
+                stack.shrink(1);
+                addToTop((byte) stack.getDamageValue());
+                return InteractionResult.SUCCESS;
+            } else if (stack.is(net.minecraft.world.item.Items.SLIME_BALL)) {
+                if (getOwnerUUID() == null) {
+                    this.entityData.set(OWNER_UUID, Optional.of(pPlayer.getUUID()));
+                    if (level().isClientSide()) {
+                        ChatHelper.showActionBarMessage(
+                                Component.translatable("message.owner_set").withStyle(ChatFormatting.GREEN));
+                    }
+                } else {
+                    this.entityData.set(OWNER_UUID, Optional.empty());
+                    if (level().isClientSide()) {
+                        ChatHelper.showActionBarMessage(
+                                Component.translatable("message.owner_unset").withStyle(ChatFormatting.GREEN));
+                    }
+                }
+                return InteractionResult.SUCCESS;
             } else if (getStackAmount() > 0) {
                 int cardID = getTopStackID();
 
@@ -92,9 +127,11 @@ public class EntityCardDeck extends EntityStacked {
                 ItemHelper.getNBT(card).putByte("SkinID", this.entityData.get(SKIN_ID));
                 ItemHelper.getNBT(card).putBoolean("Covered", true);
 
-                if (!level().isClientSide) {
+                if (!level().isClientSide()) {
                     ItemHelper.addStackOrSpawn(level(), pPlayer, card);
                     ReferenceUtil.addReference(this, pPlayer);
+                } else {
+                    Sounds.playFlipSound(level(), getX(), getY(), getZ());
                 }
 
                 removeFromTop();
@@ -112,16 +149,23 @@ public class EntityCardDeck extends EntityStacked {
     public boolean hurt(DamageSource pSource, float pAmount) {
         if (pSource.getDirectEntity() instanceof Player player) {
             if (player.isCrouching()) {
-                ItemStack deck = new ItemStack(Items.CARD_DECK.get());
-                ItemHelper.getNBT(deck).putByte("SkinID", this.entityData.get(SKIN_ID));
+                if (getOwnerUUID() == null
+                        || player.getUUID().equals(getOwnerUUID())) {
+                    ItemStack deck = new ItemStack(Items.CARD_DECK.get());
+                    ItemHelper.getNBT(deck).putByte("SkinID", this.entityData.get(SKIN_ID));
 
-                ItemHelper.addStackOrSpawn(level(), player, deck);
-                discard();
+                    ItemHelper.addStackOrSpawn(level(), player, deck);
+                    discard();
+                } else if (level().isClientSide()) {
+                    ChatHelper.showActionBarMessage(
+                            Component.translatable("message.owner_remove_error").withStyle(ChatFormatting.RED));
+                }
             } else {
                 shuffleStack();
-                if (level().isClientSide())
+                if (level().isClientSide()) {
                     ChatHelper.showActionBarMessage(
                             Component.translatable("message.stack_shuffled").withStyle(ChatFormatting.BLUE));
+                }
             }
 
             return false;
@@ -134,6 +178,7 @@ public class EntityCardDeck extends EntityStacked {
     public void moreData() {
         this.entityData.define(ROTATION, 0F);
         this.entityData.define(SKIN_ID, (byte) 0);
+        this.entityData.define(OWNER_UUID, Optional.empty());
     }
 
     @Override
@@ -141,6 +186,7 @@ public class EntityCardDeck extends EntityStacked {
         super.readAdditionalSaveData(compoundTag);
         this.entityData.set(ROTATION, compoundTag.getFloat("Rotation"));
         this.entityData.set(SKIN_ID, compoundTag.getByte("SkinID"));
+        this.entityData.set(OWNER_UUID, Optional.of(compoundTag.getUUID("OwnerID")));
     }
 
     @Override
@@ -148,6 +194,7 @@ public class EntityCardDeck extends EntityStacked {
         super.addAdditionalSaveData(compoundTag);
         compoundTag.putFloat("Rotation", this.entityData.get(ROTATION));
         compoundTag.putByte("SkinID", this.entityData.get(SKIN_ID));
+        compoundTag.putUUID("OwnerID", getOwnerUUID());
     }
 
     @Override
@@ -157,7 +204,7 @@ public class EntityCardDeck extends EntityStacked {
                 if (entity instanceof Player player) {
                     player.getInventory().clearOrCountMatchingItems(
                             stack -> stack.hasTag() && stack.getTag().hasUUID("UUID")
-                                    && stack.getTag().getUUID("UUID") == getUUID(),
+                                    && stack.getTag().getUUID("UUID").equals(getUUID()),
                             Integer.MAX_VALUE,
                             player.inventoryMenu.getCraftSlots());
                 } else {

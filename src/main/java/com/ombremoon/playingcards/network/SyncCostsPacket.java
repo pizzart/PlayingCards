@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import com.ombremoon.playingcards.main.Costs;
+import com.ombremoon.playingcards.data.Costs;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
@@ -30,13 +30,11 @@ public class SyncCostsPacket {
     }
 
     public static JsonElement compress(Costs costs) {
-        System.out.println("compressing");
         return Costs.CODEC.encodeStart(JsonOps.COMPRESSED, costs).result().orElseThrow();
     }
 
     public static void handle(SyncCostsPacket packet, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
-            System.out.println("handling on the client");
             Costs costs = Costs.CODEC.parse(JsonOps.COMPRESSED, packet.costs).result().orElseThrow();
             Costs.COSTS.clear();
             Costs.COSTS.merge(costs);
