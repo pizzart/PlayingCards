@@ -9,14 +9,14 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class PacketInteractCard {
+public class InteractCardPacket {
     private final int slot;
 
-    public PacketInteractCard(int slot) {
+    public InteractCardPacket(int slot) {
         this.slot = slot;
     }
 
-    public PacketInteractCard(FriendlyByteBuf buf) {
+    public InteractCardPacket(FriendlyByteBuf buf) {
         this.slot = buf.readInt();
     }
 
@@ -24,7 +24,7 @@ public class PacketInteractCard {
         buf.writeInt(this.slot);
     }
 
-    public static void handle(PacketInteractCard packet, Supplier<NetworkEvent.Context> ctx) {
+    public static void handle(InteractCardPacket packet, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ServerPlayer player = ctx.get().getSender();
 

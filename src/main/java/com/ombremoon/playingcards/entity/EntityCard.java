@@ -82,7 +82,7 @@ public class EntityCard extends EntityStacked {
         ItemHelper.getNBT(card).putBoolean("Covered", this.entityData.get(COVERED));
 
         if (!level().isClientSide()) {
-            ItemHelper.addStackOrSpawn(level(), player, card);
+            ItemHelper.addCard(player, card);
         } else {
             Sounds.playFlipSound(level(), getX(), getY(), getZ());
         }
@@ -93,25 +93,12 @@ public class EntityCard extends EntityStacked {
     }
 
     @Override
-    public void tick() {
-        super.tick();
-
-        // if (level() instanceof ServerLevel sl && sl.getGameTime() % 60 == 0) {
-        // EntityCardDeck d = (EntityCardDeck) sl.getEntity(getDeckUUID());
-        // if (d == null) {
-        // discard();
-        // super.onRemovedFromWorld();
-        // }
-        // }
-    }
-
-    @Override
     public InteractionResult interact(Player pPlayer, InteractionHand pHand) {
         ItemStack stack = pPlayer.getItemInHand(pHand);
         if (stack.getItem() instanceof ItemCardCovered) {
             if (getStackAmount() < MAX_STACK_SIZE) {
                 addToTop((byte) stack.getDamageValue());
-                stack.shrink(1);
+                ItemHelper.removeCard(pPlayer, stack);
             } else if (level().isClientSide())
                 ChatHelper.showActionBarMessage(
                         Component.translatable("message.stack_full").withStyle(ChatFormatting.RED));

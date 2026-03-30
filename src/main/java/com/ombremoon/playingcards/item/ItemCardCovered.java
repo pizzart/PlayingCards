@@ -1,9 +1,9 @@
 package com.ombremoon.playingcards.item;
 
+import com.ombremoon.playingcards.data.Decks;
 import com.ombremoon.playingcards.entity.EntityCard;
 import com.ombremoon.playingcards.entity.EntityCardDeck;
 import com.ombremoon.playingcards.item.base.ItemBase;
-import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import com.ombremoon.playingcards.util.ReferenceUtil;
 import net.minecraft.ChatFormatting;
@@ -33,8 +33,7 @@ public class ItemCardCovered extends ItemBase {
             TooltipFlag pIsAdvanced) {
         CompoundTag nbt = ItemHelper.getNBT(pStack);
         pTooltipComponents.add(Component.translatable("lore.cover").append(" ").withStyle(ChatFormatting.GRAY)
-                .append(Component.translatable(CardHelper.CARD_SKIN_NAMES[nbt.getByte("SkinID")])
-                        .withStyle(ChatFormatting.AQUA)));
+                .append(Decks.getDeck(nbt.getByte("SkinID")).getNameColored()));
     }
 
     @Override
@@ -67,7 +66,8 @@ public class ItemCardCovered extends ItemBase {
                     }
 
                     if (!found) {
-                        player.getInventory().getItem(pSlotId).shrink(1);
+                        // player.getInventory().getItem(pSlotId).shrink(1);
+                        ItemHelper.removeCard(player, player.getInventory().getItem(pSlotId));
                     }
                 }
             }
@@ -85,7 +85,8 @@ public class ItemCardCovered extends ItemBase {
                         new AABB(pos.getX() - 8, pos.getY() - 8, pos.getZ() - 8, pos.getX() + 8, pos.getY() + 8,
                                 pos.getZ() + 8));
 
-                CompoundTag nbt = ItemHelper.getNBT(pContext.getItemInHand());
+                ItemStack card = pContext.getItemInHand();
+                CompoundTag nbt = ItemHelper.getNBT(card);
 
                 UUID deckID = nbt.getUUID("UUID");
 
@@ -94,9 +95,9 @@ public class ItemCardCovered extends ItemBase {
                         Level world = pContext.getLevel();
                         EntityCard cardDeck = new EntityCard(world, pContext.getClickLocation(), pContext.getRotation(),
                                 nbt.getByte("SkinID"), deckID, nbt.getBoolean("Covered"),
-                                (byte) pContext.getItemInHand().getDamageValue());
+                                (byte) card.getDamageValue());
                         world.addFreshEntity(cardDeck);
-                        pContext.getItemInHand().shrink(1);
+                        ItemHelper.removeCard(player, card);
                         ReferenceUtil.addReference(closeDeck, cardDeck);
 
                         return InteractionResult.SUCCESS;

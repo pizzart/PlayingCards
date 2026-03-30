@@ -68,34 +68,35 @@ public class CardHelper {
         flipCard(player.getInventory().selected, player);
     }
 
-    public static int getDeckSize(int skinId) {
-        return switch (skinId) {
-            case 0 -> 36;
-            case 1 -> 54;
-            case 2 -> 52;
-            case 3 -> 108;
-            default -> 52;
-        };
-    }
-
-    public static MutableComponent getSkinName(int skinId) {
-        return Component.translatable(CARD_SKIN_NAMES[skinId]);
-    }
-
-    public static int getSkinColor(int skinId) {
-        return switch (skinId) {
-            case 0 -> -13461821;
-            case 1 -> -3006916;
-            case 2 -> -6710887;
-            case 3 -> -4299656;
-            default -> 0;
-        };
-    }
-
-    public static MutableComponent getSkinNameColored(int skinId) {
-        return getSkinName(skinId)
-                .withStyle(style -> style.withColor(TextColor.fromRgb(getSkinColor(skinId))));
-    }
+    // public static int getDeckSize(int skinId) {
+    // return switch (skinId) {
+    // case 0 -> 36;
+    // case 1 -> 54;
+    // case 2 -> 52;
+    // case 3 -> 108;
+    // default -> 52;
+    // };
+    // }
+    //
+    // public static MutableComponent getSkinName(int skinId) {
+    // return Component.translatable(CARD_SKIN_NAMES[skinId]);
+    // }
+    //
+    // public static int getSkinColor(int skinId) {
+    // return switch (skinId) {
+    // case 0 -> -13461821;
+    // case 1 -> -3006916;
+    // case 2 -> -6710887;
+    // case 3 -> -4299656;
+    // default -> 0;
+    // };
+    // }
+    //
+    // public static MutableComponent getSkinNameColored(int skinId) {
+    // return getSkinName(skinId)
+    // .withStyle(style ->
+    // style.withColor(TextColor.fromRgb(getSkinColor(skinId))));
+    // }
 
     public static boolean isCardTwoSuits(int id) {
         return id / 4 + 1 == 14;

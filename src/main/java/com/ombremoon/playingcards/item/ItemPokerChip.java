@@ -34,10 +34,6 @@ public class ItemPokerChip extends ItemBase {
         this.value = value;
     }
 
-    private UnitChatMessage getUnitMessage(Player... players) {
-        return new UnitChatMessage("poker_chip", players);
-    }
-
     public byte getChipID() {
         return this.chipID;
     }
@@ -54,19 +50,24 @@ public class ItemPokerChip extends ItemBase {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents,
+            TooltipFlag pIsAdvanced) {
         CompoundTag nbt = ItemHelper.getNBT(pStack);
 
         if (nbt.hasUUID("OwnerID")) {
-            pTooltipComponents.add(Component.literal(ChatFormatting.GRAY + "Owner: " + ChatFormatting.GOLD + nbt.getString("OwnerName")));
+            pTooltipComponents.add(Component
+                    .literal(ChatFormatting.GRAY + "Owner: " + ChatFormatting.GOLD + nbt.getString("OwnerName")));
         }
 
-        else pTooltipComponents.add(Component.literal(ChatFormatting.GRAY + "Owner: " + ChatFormatting.GOLD + "Not set"));
+        else
+            pTooltipComponents
+                    .add(Component.literal(ChatFormatting.GRAY + "Owner: " + ChatFormatting.GOLD + "Not set"));
 
         pTooltipComponents.add(Component.literal(ChatFormatting.GRAY + "Value (1): " + ChatFormatting.GOLD + value));
 
         if (pStack.getCount() > 1) {
-            pTooltipComponents.add(Component.literal(ChatFormatting.GRAY + "Value (" + pStack.getCount() + "): " + ChatFormatting.GOLD + StringHelper.printCommas(value * pStack.getCount())));
+            pTooltipComponents.add(Component.literal(ChatFormatting.GRAY + "Value (" + pStack.getCount() + "): "
+                    + ChatFormatting.GOLD + StringHelper.printCommas(value * pStack.getCount())));
         }
     }
 
@@ -81,9 +82,12 @@ public class ItemPokerChip extends ItemBase {
                 nbt.putUUID("OwnerID", pPlayer.getUUID());
                 nbt.putString("OwnerName", pPlayer.getDisplayName().getString());
 
-                if (pLevel.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_set").withStyle(ChatFormatting.GREEN));
-            }
-            else if (pLevel.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_error").withStyle(ChatFormatting.RED));
+                if (pLevel.isClientSide)
+                    ChatHelper.showActionBarMessage(
+                            Component.translatable("message.poker_chip_owner_set").withStyle(ChatFormatting.GREEN));
+            } else if (pLevel.isClientSide)
+                ChatHelper.showActionBarMessage(
+                        Component.translatable("message.poker_chip_owner_error").withStyle(ChatFormatting.RED));
             return InteractionResultHolder.success(heldItem);
         }
 
@@ -102,7 +106,6 @@ public class ItemPokerChip extends ItemBase {
                 Level world = pContext.getLevel();
                 Location location = new Location(world, pContext.getClickedPos());
 
-                UnitChatMessage unitMessage = getUnitMessage(player);
                 CompoundTag nbt = ItemHelper.getNBT(pContext.getItemInHand());
 
                 if (nbt.hasUUID("OwnerID")) {
@@ -118,18 +121,24 @@ public class ItemPokerChip extends ItemBase {
 
                             if (!ownerID.equals(pokerTable.getOwnerID())) {
 
-                                if (world.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_table_error").withStyle(ChatFormatting.RED));
+                                if (world.isClientSide)
+                                    ChatHelper.showActionBarMessage(
+                                            Component.translatable("message.poker_chip_table_error")
+                                                    .withStyle(ChatFormatting.RED));
                                 return InteractionResult.PASS;
                             }
                         }
                     }
 
-                    EntityPokerChip chip = new EntityPokerChip(world, pContext.getClickLocation(), ownerID, ownerName, chipID);
+                    EntityPokerChip chip = new EntityPokerChip(world, pContext.getClickLocation(), ownerID, ownerName,
+                            chipID);
                     world.addFreshEntity(chip);
                     pContext.getItemInHand().shrink(1);
                 }
 
-                else if (world.isClientSide) ChatHelper.showActionBarMessage(Component.translatable("message.poker_chip_owner_missing").withStyle(ChatFormatting.RED));
+                else if (world.isClientSide)
+                    ChatHelper.showActionBarMessage(
+                            Component.translatable("message.poker_chip_owner_missing").withStyle(ChatFormatting.RED));
 
                 return InteractionResult.SUCCESS;
             }

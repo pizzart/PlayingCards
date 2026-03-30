@@ -10,15 +10,13 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class CardInteractEvent {
+
     @SubscribeEvent
-    @OnlyIn(Dist.CLIENT)
-    public void onClick(InputEvent.MouseButton event) {
+    public static void onClick(InputEvent.MouseButton event) {
         Minecraft mc = Minecraft.getInstance();
         boolean inInventory = mc.screen != null && event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT;
         boolean shouldFlip = event.getAction() == InputConstants.PRESS
@@ -26,14 +24,15 @@ public class CardInteractEvent {
         Player player = mc.player;
         if (shouldFlip && player != null) {
             if (inInventory) {
-                AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) mc.screen;
-                Slot slot = s.getSlotUnderMouse();
-                if (slot != null
-                        && slot.getItem().getItem() instanceof ItemCardCovered) {
-                    CardHelper.flipCard(slot.getSlotIndex(), player);
-                    ModNetworking.cardInteract(slot.getSlotIndex());
-                    if (event.isCancelable()) {
-                        event.setCanceled(true);
+                if (mc.screen instanceof AbstractContainerScreen s) {
+                    Slot slot = s.getSlotUnderMouse();
+                    if (slot != null
+                            && slot.getItem().getItem() instanceof ItemCardCovered) {
+                        CardHelper.flipCard(slot.getSlotIndex(), player);
+                        ModNetworking.cardInteract(slot.getSlotIndex());
+                        if (event.isCancelable()) {
+                            event.setCanceled(true);
+                        }
                     }
                 }
             } else {

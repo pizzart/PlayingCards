@@ -1,5 +1,5 @@
 {
- "costs": {
+  "costs": {
     "#minecraft:dirt": 0,
     "#minecraft:leaves": 0,
     "#minecraft:grass_blocks": 1,
@@ -53,11 +53,13 @@
     "minecraft:slime_block": 40,
     "minecraft:scute": 12,
     "minecraft:shulker_shell": 5,
-    "minecraft:bone": 2,
+    "minecraft:bone": 3,
     "minecraft:string": 2,
     "minecraft:snowball": 0,
-    "minecraft:spider_eye": 2,
-
+    "minecraft:spider_eye": 3,
+    "minecraft:bucket": 4,
+    "minecraft:lava_bucket": 6,
+    "minecraft:water_bucket": 5,
     "minecraft:gunpowder": 2,
     "#minecraft:sand": 1,
     "minecraft:lightning_rod": 2,
@@ -68,41 +70,33 @@
     "#minecraft:hopper_minecart": 3,
     "#minecraft:chest_minecart": 3,
     "#minecraft:tnt": 3,
-
     "#minecraft:skulls": 4,
     "#minecraft:creeper_drop_music_discs": 5,
     "minecraft:music_disc_5": 6,
     "minecraft:music_disc_otherside": 6,
     "minecraft:music_disc_pigstep": 6,
     "minecraft:music_disc_relic": 6,
-
     "#minecraft:copper_ores": 2,
     "minecraft:copper_ingot": 3,
     "minecraft:copper_nugget": 1,
     "minecraft:copper_block": 36,
-
     "#minecraft:iron_ores": 3,
     "minecraft:iron_ingot": 4,
     "minecraft:iron_nugget": 1,
     "minecraft:iron_block": 45,
-
     "#minecraft:gold_ores": 6,
     "minecraft:gold_ingot": 7,
     "minecraft:gold_nugget": 1,
     "minecraft:gold_block": 60,
-
     "#minecraft:diamond_ores": 11,
     "minecraft:diamond": 12,
     "minecraft:diamond_block": 108,
-
     "#minecraft:emerald_ores": 10,
     "minecraft:emerald": 11,
     "minecraft:emerald_block": 99,
-
     "minecraft:netherite_ingot": 18,
     "minecraft:netherite_block": 162,
     "minecraft:ancient_debris": 12,
-
     "minecraft:ender_pearl": 4,
     "minecraft:eye_of_ender": 5,
     "minecraft:blaze_rod": 4,
@@ -113,7 +107,6 @@
     "minecraft:dragon_breath": 7,
     "minecraft:end_rod": 3,
     "minecraft:enchanted_book": 7,
-
     "minecraft:small_amethyst_bud": 2,
     "minecraft:medium_amethyst_bud": 2,
     "minecraft:large_amethyst_bud": 2,
@@ -121,7 +114,6 @@
     "minecraft:budding_amethyst": 7,
     "minecraft:skulk_sensor": 3,
     "minecraft:jukebox": 12,
-
     "#minecraft:enchantable/durability": 3,
     "#minecraft:enchantable/armor": 5,
     "#minecraft:enchantable/weapons": 5

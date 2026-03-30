@@ -22,7 +22,8 @@ public class RenderEntityCard extends EntityRenderer<EntityCard> {
     }
 
     @Override
-    public void render(EntityCard pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
+    public void render(EntityCard pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack,
+            MultiBufferSource pBuffer, int pPackedLight) {
         super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
 
         ItemStack card = new ItemStack(Items.CARD.get());
@@ -49,10 +50,11 @@ public class RenderEntityCard extends EntityRenderer<EntityCard> {
         return !pEntity.isCover();
     }
 
-    protected void renderNameTag(EntityCard pEntity, Component pDisplayName, PoseStack pMatrixStack, MultiBufferSource pBuffer, int pPackedLight) {
+    protected void renderNameTag(EntityCard pEntity, Component pDisplayName, PoseStack pMatrixStack,
+            MultiBufferSource pBuffer, int pPackedLight) {
         double d0 = this.entityRenderDispatcher.distanceToSqr(pEntity);
         if (d0 <= 16d) {
-            float f = pEntity.getNameTagOffsetY() - 0.3f;
+            float f = pEntity.getNameTagOffsetY() - 0.35f;
             pMatrixStack.pushPose();
             pMatrixStack.translate(0f, f, 0f);
             pMatrixStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
@@ -62,13 +64,15 @@ public class RenderEntityCard extends EntityRenderer<EntityCard> {
             float opacity = Minecraft.getInstance().options.getBackgroundOpacity(0.2F);
             int bgColor = (int) (opacity * 255f) << 24;
             Font font = this.getFont();
-//            font.drawInBatch(pDisplayName, x, 0, 553648127, false, matrix4f, pBuffer, Font.DisplayMode.NORMAL, bgColor, pPackedLight);
+            // font.drawInBatch(pDisplayName, x, 0, 553648127, false, matrix4f, pBuffer,
+            // Font.DisplayMode.NORMAL, bgColor, pPackedLight);
             int stackAmount = pEntity.getStackAmount();
             for (int i = 0; i < stackAmount; i++) {
                 int id = pEntity.getIDAt(i);
                 Component cardName = CardHelper.getCardNameColored(id);
                 float nameX = (float) -font.width(cardName) / 2f;
-                font.drawInBatch(cardName, nameX, (-stackAmount + i) * (font.lineHeight + 1), -1426063361, false, matrix4f, pBuffer, Font.DisplayMode.NORMAL, bgColor, pPackedLight);
+                font.drawInBatch(cardName, nameX, (-stackAmount + i) * (font.lineHeight + 1), -1426063361, false,
+                        matrix4f, pBuffer, Font.DisplayMode.SEE_THROUGH, bgColor, pPackedLight);
             }
 
             pMatrixStack.popPose();

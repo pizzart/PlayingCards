@@ -1,8 +1,22 @@
 package com.ombremoon.playingcards.util;
 
+import java.util.Arrays;
 import java.util.Random;
 
 public class ArrayHelper {
+
+    public static byte[] repeat(byte[] arr, int repeat) {
+        if (repeat == 0)
+            return arr;
+        if (repeat == 1)
+            return arr;
+        int newLength = arr.length * repeat;
+        byte[] dup = Arrays.copyOf(arr, newLength);
+        for (int last = arr.length; last != 0 && last < newLength; last <<= 1) {
+            System.arraycopy(dup, 0, dup, last, Math.min(last << 1, newLength) - last);
+        }
+        return dup;
+    }
 
     public static byte[] toPrimitive(Byte[] array) {
 

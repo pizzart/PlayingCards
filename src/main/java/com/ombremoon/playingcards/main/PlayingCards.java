@@ -1,8 +1,14 @@
 package com.ombremoon.playingcards.main;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 import com.ombremoon.playingcards.client.renderer.*;
 import com.ombremoon.playingcards.entity.data.PCDataSerializers;
 import com.ombremoon.playingcards.event.CardInteractEvent;
+import com.ombremoon.playingcards.event.CardPickupHandler;
+import com.ombremoon.playingcards.event.CardTossHandler;
 import com.ombremoon.playingcards.event.RenderPlayerHandler;
 import com.ombremoon.playingcards.gamerules.CardGameRules;
 import com.ombremoon.playingcards.network.SyncCostsPacket;
@@ -14,6 +20,7 @@ import com.ombremoon.playingcards.network.ModNetworking;
 import com.ombremoon.playingcards.client.screens.BetBlockScreen;
 import com.ombremoon.playingcards.data.Costs;
 import com.ombremoon.playingcards.event.CostsReloadHandler;
+import com.ombremoon.playingcards.event.PlayerJoinHandler;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -35,6 +42,9 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 @Mod(PCReference.MOD_ID)
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class PlayingCards {
+    public static boolean showCardCounts = true;
+    public static final Map<UUID, Integer> cardCounts = new HashMap<>();
+
     public PlayingCards(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
         CommonClass.init(modEventBus);
@@ -46,7 +56,6 @@ public class PlayingCards {
         MinecraftForge.EVENT_BUS.addListener(this::onDatapackSync);
         MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
         MinecraftForge.EVENT_BUS.register(this);
-        CardGameRules.init();
         EntityDataSerializers.registerSerializer(PCDataSerializers.STACK);
     }
 
@@ -65,7 +74,10 @@ public class PlayingCards {
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         ModNetworking.registerPackets();
-        MinecraftForge.EVENT_BUS.register(new CardInteractEvent());
+        CardGameRules.init();
+        MinecraftForge.EVENT_BUS.register(PlayerJoinHandler.class);
+        MinecraftForge.EVENT_BUS.register(CardPickupHandler.class);
+        MinecraftForge.EVENT_BUS.register(CardTossHandler.class);
     }
 
     private void onServerSetup(final FMLDedicatedServerSetupEvent event) {
@@ -74,7 +86,7 @@ public class PlayingCards {
     private void onServerStarted(ServerStartedEvent event) {
         MinecraftServer server = event.getServer();
         Costs.COSTS.addMissingRandom(server.getWorldData().worldGenOptions().seed());
-        ModNetworking.sendToClients(new SyncCostsPacket(Costs.COSTS));
+        ModNetworking.syncCosts(Costs.COSTS);
     }
 
     private void onDatapackSync(OnDatapackSyncEvent event) {
@@ -94,6 +106,7 @@ public class PlayingCards {
     private void onClientSetup(final FMLClientSetupEvent event) {
         ModelOverrides.init();
 
+        MinecraftForge.EVENT_BUS.register(CardInteractEvent.class);
         MinecraftForge.EVENT_BUS.register(RenderPlayerHandler.class);
         event.enqueueWork(
                 () -> MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new));
