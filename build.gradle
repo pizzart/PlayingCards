@@ -1,119 +1,99 @@
 plugins {
-    id "java"
-    id "idea"
-    id "eclipse"
     id "maven-publish"
-    id "dev.architectury.loom" version "1.13-SNAPSHOT"
+    id "architectury-plugin" version "3.5-SNAPSHOT"
+    id "dev.architectury.loom" version "1.13-SNAPSHOT" apply false
 }
 
-version = mod_version
-group = mod_group_id
-base.archivesName = mod_id
 
-// architectury {
-//   platformSetupLoomIde()
-//   forge()
-// }
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-    withSourcesJar()
+architectury {
+    minecraft = rootProject.minecraft_version
 }
 
-compileJava {
-    sourceCompatibility = "17"
-    targetCompatibility = "17"
-    options.encoding = "UTF-8"
-}
+subprojects {
+    apply plugin: "dev.architectury.loom"
 
-loom {
-    // runs {
-    //     configureEach {
-    //         property "forge.logging.markers", "REGISTRIES"
-    //         property "forge.logging.console.level", "debug"
-    //     }
-    // }
-    runConfigs.configureEach {
-        ideConfigGenerated = true
+    loom {
+        silentMojangMappingsLicense()
     }
-}
 
-// tasks.withType(Run).configureEach {
-//     // workingDirectory project.file("run")
-//     property "forge.logging.markers", "REGISTRIES"
-//
-//     property "forge.logging.console.level", "debug"
-//
-//     mods {
-//         "${mod_id}" {
-//             source sourceSets.main
-//         }
-//     }
-// }
-
-repositories {
-}
-
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
-    forge "net.minecraftforge:forge:${project.forge_version}"
-}
-
-processResources {
-    var replaceProperties = [
-            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
-            loader_version_range: loader_version_range,
-            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: mod_description,
-    ]
-    inputs.properties replaceProperties
-
-    filesMatching(["META-INF/mods.toml", "pack.mcmeta"]) {
-        expand replaceProperties + [project: project]
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        mappings loom.officialMojangMappings()
     }
-}
 
-build {
-    project.delete(files("bin"))
-}
-
-jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : project.mod_id,
-                "Specification-Vendor"    : project.mod_authors,
-                "Specification-Version"   : "1",
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : version,
-                "Implementation-Vendor"   : project.mod_authors,
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
-        ])
-    }
-}
-
-publishing {
-    publications {
-        register("mavenJava", MavenPublication) {
-            artifact jar
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                artifact jar
+            }
         }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/mcmodsrepo"
+        repositories {
+            maven {
+                url "file://${project.projectDir}/mcmodsrepo"
+            }
         }
     }
 }
 
-eclipse {
-  classpath {
-    baseSourceOutputDir = file("build")
-  }
+
+allprojects {
+    apply plugin: "java"
+    // my neovim hungers
+    apply plugin: "eclipse"
+    apply plugin: "architectury-plugin"
+    apply plugin: "maven-publish"
+
+    version = rootProject.mod_version
+    group = rootProject.mod_group_id
+    base.archivesName = rootProject.mod_id
+
+    compileJava {
+        sourceCompatibility = "17"
+        targetCompatibility = "17"
+        options.encoding = "UTF-8"
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        withSourcesJar()
+    }
+
+    processResources {
+      var replaceProperties = [
+        minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+        forge_version: forge_version, forge_version_range: forge_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+      ]
+        inputs.properties replaceProperties
+
+        filesMatching(["META-INF/mods.toml", "pack.mcmeta"]) {
+          expand replaceProperties + [project: project]
+        }
+    }
+
+    jar {
+        manifest {
+            attributes([
+                    "Specification-Title"     : project.mod_id,
+                    "Specification-Vendor"    : project.mod_authors,
+                    "Specification-Version"   : "1",
+                    "Implementation-Title"    : project.name,
+                    "Implementation-Version"  : version,
+                    "Implementation-Vendor"   : project.mod_authors,
+                    "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+            ])
+        }
+    }
+
+    eclipse {
+      classpath {
+        baseSourceOutputDir = file("build")
+      }
+    }
 }
 
-idea.module { downloadJavadoc = downloadSources = true }
-
-// tasks.withType(JavaCompile).configureEach {
-//     options.encoding = "UTF-8" // Use the UTF-8 charset for Java compilation
+// build {
+//     project.delete(files("bin"))
 // }
