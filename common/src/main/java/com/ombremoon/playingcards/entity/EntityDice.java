@@ -57,7 +57,7 @@ public class EntityDice extends Entity {
             if (this.onGround()) {
                 BlockPos pos = new BlockPos(this.blockPosition().getX(), (int) (this.blockPosition().getY() - 1.0D),
                         this.blockPosition().getZ());
-                f = this.level().getBlockState(pos).getFriction(this.level(), pos, this) * 0.98F;
+                f = this.level().getBlockState(pos).getBlock().getFriction() * 0.98F;
             }
 
             this.setDeltaMovement(this.getDeltaMovement().multiply(f, 0.98D, f));
