@@ -9,19 +9,14 @@ import com.ombremoon.playingcards.gamerules.CardGameRules;
 import com.ombremoon.playingcards.main.CommonClass;
 import com.ombremoon.playingcards.util.ItemHelper;
 
+import dev.architectury.networking.NetworkChannel;
+import dev.architectury.utils.GameInstance;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 public class ModNetworking {
-    private static final String VER = "1";
-    public static final SimpleChannel PACKET_CHANNEL = NetworkRegistry
-            .newSimpleChannel(CommonClass.customLocation("main"), () -> VER, VER::equals, VER::equals);
-    private static int id = 0;
+    public static final NetworkChannel PACKET_CHANNEL = NetworkChannel.create(CommonClass.customLocation("main"));
 
     public static void cardInteract(int slot) {
         sendToServer(new InteractCardPacket(slot));
@@ -47,7 +42,7 @@ public class ModNetworking {
 
     public static void syncCardCountsAll() {
         Map<UUID, Integer> counts = new HashMap<>();
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        MinecraftServer server = GameInstance.getServer();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             counts.put(p.getUUID(), ItemHelper.getPlayerCardCount(p));
         }
@@ -56,7 +51,7 @@ public class ModNetworking {
 
     public static void syncCardCountsAll(ServerPlayer player) {
         Map<UUID, Integer> counts = new HashMap<>();
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        MinecraftServer server = GameInstance.getServer();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             counts.put(p.getUUID(), ItemHelper.getPlayerCardCount(p));
         }
@@ -72,12 +67,12 @@ public class ModNetworking {
     }
 
     public static void registerPackets() {
-        PACKET_CHANNEL.registerMessage(id++, InteractCardPacket.class, InteractCardPacket::encode,
-                InteractCardPacket::new, InteractCardPacket::handle);
-        PACKET_CHANNEL.registerMessage(id++, SyncCardCountPacket.class, SyncCardCountPacket::encode,
-                SyncCardCountPacket::new, SyncCardCountPacket::handle);
-        PACKET_CHANNEL.registerMessage(id++, SyncCostsPacket.class, SyncCostsPacket::encode, SyncCostsPacket::decode,
-                SyncCostsPacket::handle);
+        PACKET_CHANNEL.register(InteractCardPacket.class, InteractCardPacket::encode,
+                InteractCardPacket::new, InteractCardPacket::apply);
+        PACKET_CHANNEL.register(SyncCardCountPacket.class, SyncCardCountPacket::encode,
+                SyncCardCountPacket::new, SyncCardCountPacket::apply);
+        PACKET_CHANNEL.register(SyncCostsPacket.class, SyncCostsPacket::encode, SyncCostsPacket::new,
+                SyncCostsPacket::apply);
     }
 
     protected static <MSG> void sendToServer(MSG message) {
@@ -85,10 +80,10 @@ public class ModNetworking {
     }
 
     public static <MSG> void sendToPlayer(MSG message, ServerPlayer serverPlayer) {
-        PACKET_CHANNEL.send(PacketDistributor.PLAYER.with(() -> serverPlayer), message);
+        PACKET_CHANNEL.sendToPlayer(serverPlayer, message);
     }
 
     public static <MSG> void sendToClients(MSG message) {
-        PACKET_CHANNEL.send(PacketDistributor.ALL.noArg(), message);
+        PACKET_CHANNEL.sendToPlayers(GameInstance.getServer().getPlayerList().getPlayers(), message);
     }
 }

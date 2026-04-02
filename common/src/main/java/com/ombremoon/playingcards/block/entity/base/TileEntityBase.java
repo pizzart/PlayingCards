@@ -1,7 +1,8 @@
 package com.ombremoon.playingcards.block.entity.base;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.ombremoon.playingcards.util.Location;
-import com.ombremoon.playingcards.util.UnitChatMessage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -13,16 +14,10 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import javax.annotation.Nullable;
-
 public abstract class TileEntityBase extends BaseContainerBlockEntity {
 
     public TileEntityBase(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
-    }
-
-    protected UnitChatMessage getUnitName(Player player) {
-        return new UnitChatMessage(getLocation().getBlock().getName().getString(), player);
     }
 
     public Location getLocation() {

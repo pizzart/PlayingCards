@@ -1,13 +1,14 @@
 package com.ombremoon.playingcards.network;
 
 import net.minecraft.network.FriendlyByteBuf;
+
+import java.util.function.Supplier;
+
 import com.ombremoon.playingcards.item.ItemCardCovered;
 import com.ombremoon.playingcards.util.CardHelper;
 
+import dev.architectury.networking.NetworkManager.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
-
-import java.util.function.Supplier;
 
 public class InteractCardPacket {
     private final int slot;
@@ -24,15 +25,13 @@ public class InteractCardPacket {
         buf.writeInt(this.slot);
     }
 
-    public static void handle(InteractCardPacket packet, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer player = ctx.get().getSender();
+    public void apply(Supplier<PacketContext> ctx) {
+        ctx.get().queue(() -> {
+            ServerPlayer player = (ServerPlayer) ctx.get().getPlayer();
 
-            if (player != null && player.getInventory().getItem(packet.slot).getItem() instanceof ItemCardCovered) {
-                CardHelper.flipCard(packet.slot, player);
+            if (player != null && player.getInventory().getItem(this.slot).getItem() instanceof ItemCardCovered) {
+                CardHelper.flipCard(this.slot, player);
             }
         });
-
-        ctx.get().setPacketHandled(true);
     }
 }

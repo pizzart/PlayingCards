@@ -3,7 +3,7 @@ package com.ombremoon.playingcards.network;
 import net.minecraft.network.FriendlyByteBuf;
 import com.ombremoon.playingcards.main.PlayingCards;
 
-import net.minecraftforge.network.NetworkEvent;
+import dev.architectury.networking.NetworkManager.PacketContext;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -40,12 +40,10 @@ public class SyncCardCountPacket {
         buf.writeMap(this.cardCounts, (b, uuid) -> b.writeUUID(uuid), (b, i) -> b.writeInt(i));
     }
 
-    public static void handle(SyncCardCountPacket packet, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            PlayingCards.showCardCounts = packet.show;
-            PlayingCards.cardCounts.putAll(packet.cardCounts);
+    public void apply(Supplier<PacketContext> ctx) {
+        ctx.get().queue(() -> {
+            PlayingCards.showCardCounts = this.show;
+            PlayingCards.cardCounts.putAll(this.cardCounts);
         });
-
-        ctx.get().setPacketHandled(true);
     }
 }

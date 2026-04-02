@@ -15,7 +15,7 @@ import java.util.List;
 
 public class BetBlockScreen extends AbstractContainerScreen<BetBlockMenu> {
     private static final ResourceLocation CONTAINER_BACKGROUND = ResourceLocation
-            .withDefaultNamespace("textures/gui/container/generic_54.png");
+            .tryParse("textures/gui/container/generic_54.png");
     private final int containerRows;
 
     public BetBlockScreen(BetBlockMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
@@ -41,7 +41,7 @@ public class BetBlockScreen extends AbstractContainerScreen<BetBlockMenu> {
             return tooltip;
         MutableComponent costTooltip = tooltip.get(0).copy()
                 .append(Component.literal(" $%s".formatted(cost.value())).withStyle(ChatFormatting.GREEN));
-        if (getMinecraft().options.advancedItemTooltips) {
+        if (minecraft.options.advancedItemTooltips) {
             costTooltip
                     .append(Component.literal(" (%s)".formatted(cost.source().name())).withStyle(ChatFormatting.GRAY));
         }
