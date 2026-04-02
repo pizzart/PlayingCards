@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.block.entity;
 
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
-import com.ombremoon.playingcards.block.entity.base.TileEntityBase;
+import com.ombremoon.playingcards.block.entity.base.BlockEntityBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -14,16 +14,16 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.UUID;
 
-public class TileEntityPokerTable extends TileEntityBase {
+public class BlockEntityPokerTable extends BlockEntityBase {
 
     private UUID ownerID;
     private String ownerName;
 
-    public TileEntityPokerTable(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+    public BlockEntityPokerTable(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
 
-    public TileEntityPokerTable(BlockPos pPos, BlockState pBlockState) {
+    public BlockEntityPokerTable(BlockPos pPos, BlockState pBlockState) {
         super(BlockEntityTypes.POKER_TABLE.get(), pPos, pBlockState);
     }
 

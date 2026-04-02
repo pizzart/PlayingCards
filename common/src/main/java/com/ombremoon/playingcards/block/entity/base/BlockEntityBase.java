@@ -5,18 +5,16 @@ import org.jetbrains.annotations.Nullable;
 import com.ombremoon.playingcards.util.Location;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public abstract class TileEntityBase extends BaseContainerBlockEntity {
+public abstract class BlockEntityBase extends BaseContainerBlockEntity {
 
-    public TileEntityBase(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+    public BlockEntityBase(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
 
@@ -24,15 +22,16 @@ public abstract class TileEntityBase extends BaseContainerBlockEntity {
         return new Location(level, worldPosition);
     }
 
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-        load(pkt.getTag());
-    }
-
-    @Override
-    public void handleUpdateTag(CompoundTag tag) {
-        load(tag);
-    }
+    // @Override
+    // public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket
+    // pkt) {
+    // load(pkt.getTag());
+    // }
+    //
+    // @Override
+    // public void handleUpdateTag(CompoundTag tag) {
+    // load(tag);
+    // }
 
     @Nullable
     @Override
@@ -49,10 +48,10 @@ public abstract class TileEntityBase extends BaseContainerBlockEntity {
         return nbt;
     }
 
-    @Override
-    public CompoundTag getPersistentData() {
-        CompoundTag nbt = new CompoundTag();
-        saveAdditional(nbt);
-        return nbt;
-    }
+    // @Override
+    // public CompoundTag getPersistentData() {
+    // CompoundTag nbt = new CompoundTag();
+    // saveAdditional(nbt);
+    // return nbt;
+    // }
 }

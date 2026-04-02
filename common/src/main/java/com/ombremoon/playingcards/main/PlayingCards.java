@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.ombremoon.playingcards.client.renderer.*;
-import com.ombremoon.playingcards.entity.data.PCDataSerializers;
+import com.ombremoon.playingcards.data.DataSerializers;
 import com.ombremoon.playingcards.event.ClientEvents;
 import com.ombremoon.playingcards.event.CommonEvents;
 import com.ombremoon.playingcards.gamerules.CardGameRules;
@@ -55,7 +55,7 @@ public class PlayingCards {
         CommonClass.register();
         ReloadListenerRegistry.register(PackType.SERVER_DATA, new CostsReloadHandler(),
                 CommonClass.customLocation("costs"));
-        EntityDataSerializers.registerSerializer(PCDataSerializers.STACK);
+        EntityDataSerializers.registerSerializer(DataSerializers.STACK);
 
         LifecycleEvent.SERVER_LEVEL_LOAD.register((level) -> {
             Costs.COSTS.addMissingRandom(level.getSeed());

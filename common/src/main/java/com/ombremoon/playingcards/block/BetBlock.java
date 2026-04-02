@@ -27,24 +27,27 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class BetBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public BetBlock() {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, Boolean.valueOf(false)));
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F)
+                .sound(SoundType.WOOD).ignitedByLava());
+        this.registerDefaultState(
+                this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, Boolean.valueOf(false)));
     }
 
-    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand,
+            BlockHitResult pHit) {
         if (pLevel.isClientSide) {
             return InteractionResult.SUCCESS;
         } else {
             BlockEntity blockentity = pLevel.getBlockEntity(pPos);
             if (blockentity instanceof BetBlockEntity) {
-                pPlayer.openMenu((BetBlockEntity)blockentity);
+                pPlayer.openMenu((BetBlockEntity) blockentity);
             }
 
             return InteractionResult.CONSUME;
@@ -55,7 +58,7 @@ public class BetBlock extends BaseEntityBlock {
         if (!pState.is(pNewState.getBlock())) {
             BlockEntity blockentity = pLevel.getBlockEntity(pPos);
             if (blockentity instanceof Container) {
-                Containers.dropContents(pLevel, pPos, (Container)blockentity);
+                Containers.dropContents(pLevel, pPos, (Container) blockentity);
                 pLevel.updateNeighbourForOutputSignal(pPos, this);
             }
 
@@ -66,7 +69,7 @@ public class BetBlock extends BaseEntityBlock {
     public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         BlockEntity blockentity = pLevel.getBlockEntity(pPos);
         if (blockentity instanceof BetBlockEntity) {
-            ((BetBlockEntity)blockentity).recheckOpen();
+            ((BetBlockEntity) blockentity).recheckOpen();
         }
 
     }
@@ -77,10 +80,13 @@ public class BetBlock extends BaseEntityBlock {
     }
 
     /**
-     * The type of render function called. MODEL for mixed tesr and static model, MODELBLOCK_ANIMATED for TESR-only,
+     * The type of render function called. MODEL for mixed tesr and static model,
+     * MODELBLOCK_ANIMATED for TESR-only,
      * LIQUID for vanilla liquids, INVISIBLE to skip all rendering
-     * @deprecated call via {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#getRenderShape}
-     * whenever possible. Implementing/overriding is fine.
+     * 
+     * @deprecated call via
+     *             {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#getRenderShape}
+     *             whenever possible. Implementing/overriding is fine.
      */
     public RenderShape getRenderShape(BlockState pState) {
         return RenderShape.MODEL;
@@ -89,11 +95,12 @@ public class BetBlock extends BaseEntityBlock {
     /**
      * Called by BlockItem after this block has been placed.
      */
-    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
+    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer,
+            ItemStack pStack) {
         if (pStack.hasCustomHoverName()) {
             BlockEntity blockentity = pLevel.getBlockEntity(pPos);
             if (blockentity instanceof BetBlockEntity) {
-                ((BetBlockEntity)blockentity).setCustomName(pStack.getHoverName());
+                ((BetBlockEntity) blockentity).setCustomName(pStack.getHoverName());
             }
         }
 
@@ -101,8 +108,9 @@ public class BetBlock extends BaseEntityBlock {
 
     /**
      * @deprecated call via {@link
-     * net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#hasAnalogOutputSignal} whenever possible.
-     * Implementing/overriding is fine.
+     *             net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#hasAnalogOutputSignal}
+     *             whenever possible.
+     *             Implementing/overriding is fine.
      */
     public boolean hasAnalogOutputSignal(BlockState pState) {
         return true;
@@ -110,28 +118,37 @@ public class BetBlock extends BaseEntityBlock {
 
     /**
      * @deprecated call via {@link
-     * net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#getAnalogOutputSignal} whenever possible.
-     * Implementing/overriding is fine.
+     *             net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#getAnalogOutputSignal}
+     *             whenever possible.
+     *             Implementing/overriding is fine.
      */
     public int getAnalogOutputSignal(BlockState pBlockState, Level pLevel, BlockPos pPos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(pLevel.getBlockEntity(pPos));
     }
 
     /**
-     * Returns the blockstate with the given rotation from the passed blockstate. If inapplicable, returns the passed
+     * Returns the blockstate with the given rotation from the passed blockstate. If
+     * inapplicable, returns the passed
      * blockstate.
-     * @deprecated call via {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#rotate} whenever
-     * possible. Implementing/overriding is fine.
+     * 
+     * @deprecated call via
+     *             {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#rotate}
+     *             whenever
+     *             possible. Implementing/overriding is fine.
      */
     public BlockState rotate(BlockState pState, Rotation pRotation) {
         return pState.setValue(FACING, pRotation.rotate(pState.getValue(FACING)));
     }
 
     /**
-     * Returns the blockstate with the given mirror of the passed blockstate. If inapplicable, returns the passed
+     * Returns the blockstate with the given mirror of the passed blockstate. If
+     * inapplicable, returns the passed
      * blockstate.
-     * @deprecated call via {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#mirror} whenever
-     * possible. Implementing/overriding is fine.
+     * 
+     * @deprecated call via
+     *             {@link net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase#mirror}
+     *             whenever
+     *             possible. Implementing/overriding is fine.
      */
     public BlockState mirror(BlockState pState, Mirror pMirror) {
         return pState.rotate(pMirror.getRotation(pState.getValue(FACING)));

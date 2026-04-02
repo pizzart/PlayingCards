@@ -1,9 +1,16 @@
 package com.ombremoon.playingcards.entity;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.ombremoon.playingcards.client.Sounds;
+import com.ombremoon.playingcards.data.DataSerializers;
 import com.ombremoon.playingcards.data.Decks;
 import com.ombremoon.playingcards.entity.base.EntityStacked;
 import com.ombremoon.playingcards.item.ItemCardCovered;
@@ -11,15 +18,11 @@ import com.ombremoon.playingcards.network.ModNetworking;
 import com.ombremoon.playingcards.registry.EntityTypes;
 import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.util.ArrayHelper;
-import com.ombremoon.playingcards.util.CardHelper;
 import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
-import com.ombremoon.playingcards.util.ReferenceUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -34,7 +37,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 
 public class EntityCardDeck extends EntityStacked {
     private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData
@@ -43,6 +45,9 @@ public class EntityCardDeck extends EntityStacked {
             EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> SKIN_ID = SynchedEntityData.defineId(EntityCardDeck.class,
             EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Set<UUID>> REFERENCES = SynchedEntityData.defineId(
+            EntityCardDeck.class,
+            DataSerializers.REFERENCES);
 
     public static final Item LOCK_ITEM = net.minecraft.world.item.Items.SLIME_BALL;
 
@@ -60,6 +65,7 @@ public class EntityCardDeck extends EntityStacked {
         this.entityData.set(ROTATION, rotation);
         this.entityData.set(SKIN_ID, skinID);
         this.entityData.set(OWNER_UUID, Optional.empty());
+        this.entityData.set(REFERENCES, new HashSet<>());
     }
 
     public float getRotation() {
@@ -72,6 +78,30 @@ public class EntityCardDeck extends EntityStacked {
 
     public UUID getOwnerUUID() {
         return this.entityData.get(OWNER_UUID).isPresent() ? this.entityData.get(OWNER_UUID).get() : null;
+    }
+
+    public Set<UUID> getReferences() {
+        return this.entityData.get(REFERENCES);
+    }
+
+    @Nullable
+    public List<Entity> getReferenceEntities() {
+        if (level().isClientSide())
+            return null;
+        return this.entityData.get(REFERENCES).stream().map(u -> ((ServerLevel) level()).getEntity(u))
+                .filter(e -> e != null).toList();
+    }
+
+    public void addReference(UUID uuid) {
+        Set<UUID> refs = this.entityData.get(REFERENCES);
+        refs.add(uuid);
+        this.entityData.set(REFERENCES, refs);
+    }
+
+    public void removeReference(UUID uuid) {
+        Set<UUID> refs = this.entityData.get(REFERENCES);
+        refs.remove(uuid);
+        this.entityData.set(REFERENCES, refs);
     }
 
     @Override
@@ -112,7 +142,7 @@ public class EntityCardDeck extends EntityStacked {
 
                 if (!level().isClientSide()) {
                     ItemHelper.addCard(pPlayer, card);
-                    ReferenceUtil.addReference(this, pPlayer);
+                    this.addReference(pPlayer.getUUID());
                 } else {
                     Sounds.playFlipSound(level(), getX(), getY(), getZ());
                 }
@@ -186,7 +216,7 @@ public class EntityCardDeck extends EntityStacked {
     @Override
     public void remove(RemovalReason arg) {
         if (!level().isClientSide()) {
-            for (Entity entity : ReferenceUtil.getReferencing((ServerLevel) level(), this)) {
+            for (Entity entity : getReferenceEntities()) {
                 if (entity instanceof Player player) {
                     player.getInventory().clearOrCountMatchingItems(
                             stack -> stack.hasTag() && stack.getTag().hasUUID("UUID")
@@ -196,15 +226,9 @@ public class EntityCardDeck extends EntityStacked {
                     ModNetworking.syncCardCount(player);
                 } else {
                     entity.discard();
-                    entity.onRemovedFromWorld();
                 }
             }
         }
         super.remove(arg);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

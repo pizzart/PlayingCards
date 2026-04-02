@@ -12,7 +12,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 public class EntityDice extends Entity {
@@ -56,7 +55,8 @@ public class EntityDice extends Entity {
             float f = 0.98F;
 
             if (this.onGround()) {
-                BlockPos pos = new BlockPos(this.blockPosition().getX(), (int) (this.blockPosition().getY() - 1.0D), this.blockPosition().getZ());
+                BlockPos pos = new BlockPos(this.blockPosition().getX(), (int) (this.blockPosition().getY() - 1.0D),
+                        this.blockPosition().getZ());
                 f = this.level().getBlockState(pos).getFriction(this.level(), pos, this) * 0.98F;
             }
 
@@ -102,10 +102,5 @@ public class EntityDice extends Entity {
     @Override
     protected void defineSynchedData() {
 
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

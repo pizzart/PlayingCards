@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.entity.base;
 
-import com.ombremoon.playingcards.entity.data.PCDataSerializers;
+import com.ombremoon.playingcards.data.DataSerializers;
 import com.ombremoon.playingcards.util.ArrayHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -17,7 +17,7 @@ public abstract class EntityStacked extends Entity {
     public static final byte MAX_CARD_VALUE = 54;
 
     protected static final EntityDataAccessor<Byte[]> STACK = SynchedEntityData.defineId(EntityStacked.class,
-            PCDataSerializers.STACK);
+            DataSerializers.STACK);
 
     public EntityStacked(EntityType<? extends EntityStacked> type, Level world) {
         super(type, world);

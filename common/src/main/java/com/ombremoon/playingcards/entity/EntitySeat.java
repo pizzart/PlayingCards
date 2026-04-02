@@ -10,7 +10,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.network.NetworkHooks;
 
 import java.util.List;
 
@@ -36,7 +35,8 @@ public class EntitySeat extends Entity {
 
         if (!world.isClientSide) {
 
-            List<EntitySeat> seats = world.getEntitiesOfClass(EntitySeat.class, new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1));
+            List<EntitySeat> seats = world.getEntitiesOfClass(EntitySeat.class,
+                    new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1));
 
             if (seats.isEmpty()) {
 
@@ -81,10 +81,5 @@ public class EntitySeat extends Entity {
     @Override
     public double getPassengersRidingOffset() {
         return 0.0D;
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

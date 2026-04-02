@@ -5,7 +5,6 @@ import com.ombremoon.playingcards.entity.EntityCard;
 import com.ombremoon.playingcards.entity.EntityCardDeck;
 import com.ombremoon.playingcards.item.base.ItemBase;
 import com.ombremoon.playingcards.util.ItemHelper;
-import com.ombremoon.playingcards.util.ReferenceUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -98,7 +97,7 @@ public class ItemCardCovered extends ItemBase {
                                 (byte) card.getDamageValue());
                         world.addFreshEntity(cardDeck);
                         ItemHelper.removeCard(player, card);
-                        ReferenceUtil.addReference(closeDeck, cardDeck);
+                        closeDeck.addReference(cardDeck.getUUID());
 
                         return InteractionResult.SUCCESS;
                     }

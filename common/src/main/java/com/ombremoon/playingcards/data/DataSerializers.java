@@ -1,10 +1,14 @@
-package com.ombremoon.playingcards.entity.data;
+package com.ombremoon.playingcards.data;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 import com.ombremoon.playingcards.util.ArrayHelper;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataSerializer;
 
-public class PCDataSerializers {
+public class DataSerializers {
 
     public static final EntityDataSerializer<Byte[]> STACK = new EntityDataSerializer<>() {
 
@@ -21,6 +25,24 @@ public class PCDataSerializers {
         @Override
         public Byte[] copy(Byte[] bytes) {
             return ArrayHelper.clone(bytes);
+        }
+    };
+
+    public static final EntityDataSerializer<Set<UUID>> REFERENCES = new EntityDataSerializer<>() {
+
+        @Override
+        public void write(FriendlyByteBuf buf, Set<UUID> uuids) {
+            buf.writeCollection(uuids, FriendlyByteBuf::writeUUID);
+        }
+
+        @Override
+        public Set<UUID> read(FriendlyByteBuf buf) {
+            return buf.readCollection(HashSet::new, FriendlyByteBuf::readUUID);
+        }
+
+        @Override
+        public Set<UUID> copy(Set<UUID> uuids) {
+            return new HashSet<>(uuids);
         }
     };
 }

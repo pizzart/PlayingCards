@@ -1,6 +1,9 @@
 package com.ombremoon.playingcards.block;
 
-import com.ombremoon.playingcards.block.entity.TileEntityPokerTable;
+import com.ombremoon.playingcards.block.entity.BlockEntityPokerTable;
+
+import org.jetbrains.annotations.Nullable;
+
 import com.ombremoon.playingcards.block.base.BlockContainerBase;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.util.Location;
@@ -22,8 +25,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import javax.annotation.Nullable;
-
 public class BlockPokerTable extends BlockContainerBase {
 
     private static final BooleanProperty NORTH = BooleanProperty.create("north");
@@ -40,32 +41,36 @@ public class BlockPokerTable extends BlockContainerBase {
 
     public BlockPokerTable() {
         super(Block.Properties.of().sound(SoundType.WOOD).strength(1).noCollission());
-        this.registerDefaultState(this.getStateDefinition().any().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false).setValue(NORTHWEST, false).setValue(NORTHEAST, false).setValue(SOUTHWEST, false).setValue(SOUTHEAST, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(NORTH, false).setValue(EAST, false)
+                .setValue(SOUTH, false).setValue(WEST, false).setValue(NORTHWEST, false).setValue(NORTHEAST, false)
+                .setValue(SOUTHWEST, false).setValue(SOUTHEAST, false));
     }
 
     @Override
-    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
+    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer,
+            ItemStack pStack) {
         if (pPlacer instanceof Player player) {
 
             Location location = new Location(pLevel, pPos);
             BlockEntity tileEntity = location.getTileEntity();
 
-            if (tileEntity instanceof TileEntityPokerTable pokerTable)
+            if (tileEntity instanceof BlockEntityPokerTable pokerTable)
                 pokerTable.setOwner(player);
         }
     }
 
     /**
-     * Checks if the Block at the given pos can connect to the Block given by the Direction.
+     * Checks if the Block at the given pos can connect to the Block given by the
+     * Direction.
      */
-    private boolean canConnectTo (LevelAccessor world, BlockPos pos, int offX, int offZ) {
+    private boolean canConnectTo(LevelAccessor world, BlockPos pos, int offX, int offZ) {
         BlockPos otherPos = pos.offset(offX, 0, offZ);
         Block otherBlock = world.getBlockState(otherPos).getBlock();
         return otherBlock instanceof BlockPokerTable;
     }
 
     /*
-        Methods for Block properties.
+     * Methods for Block properties.
      */
 
     @Override
@@ -73,7 +78,7 @@ public class BlockPokerTable extends BlockContainerBase {
         return getState(pContext.getLevel(), pContext.getClickedPos());
     }
 
-    private BlockState getState (LevelAccessor world, BlockPos pos) {
+    private BlockState getState(LevelAccessor world, BlockPos pos) {
         boolean north = canConnectTo(world, pos, 0, -1);
         boolean east = canConnectTo(world, pos, 1, 0);
         boolean south = canConnectTo(world, pos, 0, 1);
@@ -84,11 +89,14 @@ public class BlockPokerTable extends BlockContainerBase {
         boolean southwest = canConnectTo(world, pos, -1, 1);
         boolean southeast = canConnectTo(world, pos, 1, 1);
 
-        return defaultBlockState().setValue(NORTH, north).setValue(EAST, east).setValue(SOUTH, south).setValue(WEST, west).setValue(NORTHWEST, northwest).setValue(NORTHEAST, northeast).setValue(SOUTHWEST, southwest).setValue(SOUTHEAST, southeast);
+        return defaultBlockState().setValue(NORTH, north).setValue(EAST, east).setValue(SOUTH, south)
+                .setValue(WEST, west).setValue(NORTHWEST, northwest).setValue(NORTHEAST, northeast)
+                .setValue(SOUTHWEST, southwest).setValue(SOUTHEAST, southeast);
     }
 
     @Override
-    public BlockState updateShape(BlockState pState, Direction pDirection, BlockState pNeighborState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pNeighborPos) {
+    public BlockState updateShape(BlockState pState, Direction pDirection, BlockState pNeighborState,
+            LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pNeighborPos) {
         return getState(pLevel, pCurrentPos);
     }
 
@@ -98,7 +106,7 @@ public class BlockPokerTable extends BlockContainerBase {
     }
 
     /*
-        Methods for Blocks that are not full and solid cubes.
+     * Methods for Blocks that are not full and solid cubes.
      */
 
     @Override
@@ -107,7 +115,8 @@ public class BlockPokerTable extends BlockContainerBase {
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+    public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos,
+            CollisionContext pContext) {
         return AABB;
     }
 

@@ -3,7 +3,7 @@ package com.ombremoon.playingcards.item;
 import com.ombremoon.playingcards.entity.EntityPokerChip;
 import com.ombremoon.playingcards.registry.Items;
 import com.ombremoon.playingcards.item.base.ItemBase;
-import com.ombremoon.playingcards.block.entity.TileEntityPokerTable;
+import com.ombremoon.playingcards.block.entity.BlockEntityPokerTable;
 import com.ombremoon.playingcards.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -117,7 +117,7 @@ public class ItemPokerChip extends ItemBase {
 
                         BlockEntity tileEntity = location.getTileEntity();
 
-                        if (tileEntity instanceof TileEntityPokerTable pokerTable) {
+                        if (tileEntity instanceof BlockEntityPokerTable pokerTable) {
 
                             if (!ownerID.equals(pokerTable.getOwnerID())) {
 
