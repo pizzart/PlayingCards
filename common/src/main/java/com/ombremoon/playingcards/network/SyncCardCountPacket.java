@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.network;
 
 import net.minecraft.network.FriendlyByteBuf;
-import com.ombremoon.playingcards.main.PlayingCards;
+import com.ombremoon.playingcards.PlayingCards;
 
 import dev.architectury.networking.NetworkManager.PacketContext;
 

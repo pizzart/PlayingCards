@@ -1,7 +1,13 @@
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+    }
+}
+
 plugins {
-    id "maven-publish"
-    id "architectury-plugin" version "3.5-SNAPSHOT"
     id "dev.architectury.loom" version "1.13-SNAPSHOT" apply false
+    id "architectury-plugin" version "3.5-SNAPSHOT"
+    id "maven-publish"
 }
 
 
@@ -11,6 +17,10 @@ architectury {
 
 subprojects {
     apply plugin: "dev.architectury.loom"
+    apply plugin: "maven-publish"
+
+    base.archivesName = rootProject.mod_id + "-${project.name}"
+    version = rootProject.mod_version + "+${rootProject.minecraft_version}"
 
     loom {
         silentMojangMappingsLicense()
@@ -41,11 +51,8 @@ allprojects {
     // my neovim hungers
     apply plugin: "eclipse"
     apply plugin: "architectury-plugin"
-    apply plugin: "maven-publish"
 
-    version = rootProject.mod_version
     group = rootProject.mod_group_id
-    base.archivesName = rootProject.mod_id
 
     compileJava {
         sourceCompatibility = "17"
@@ -102,6 +109,19 @@ allprojects {
         baseSourceOutputDir = file("build")
       }
     }
+}
+
+
+// ["fabric", "forge"].forEach {
+//     project(":$it").evaluationDependsOn(":common")
+// }
+
+tasks.register("runForgeClient") {
+    dependsOn(":forge:runClient")
+}
+
+tasks.register("runFabricClient") {
+    dependsOn(":fabric:runClient")
 }
 
 // build {

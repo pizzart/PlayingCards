@@ -28,13 +28,13 @@ public class ClientEvents {
                                 && slot.getItem().getItem() instanceof ItemCardCovered) {
                             CardHelper.flipCard(slot.getContainerSlot(), player);
                             ModNetworking.cardInteract(slot.getContainerSlot());
-                            return EventResult.interruptTrue();
+                            return EventResult.interruptFalse();
                         }
                     }
                 } else if (player.getMainHandItem().getItem() instanceof ItemCardCovered) {
                     CardHelper.flipCardInMainHand(player);
                     ModNetworking.cardInteract(player.getInventory().selected);
-                    return EventResult.interruptTrue();
+                    return EventResult.interruptFalse();
                 }
             }
             return EventResult.pass();

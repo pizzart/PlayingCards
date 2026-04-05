@@ -7,6 +7,7 @@ import java.util.UUID;
 import com.ombremoon.playingcards.util.ArrayHelper;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataSerializer;
+import net.minecraft.network.syncher.EntityDataSerializers;
 
 public class DataSerializers {
 
@@ -45,4 +46,9 @@ public class DataSerializers {
             return new HashSet<>(uuids);
         }
     };
+
+    public static void register() {
+        EntityDataSerializers.registerSerializer(STACK);
+        EntityDataSerializers.registerSerializer(REFERENCES);
+    }
 }

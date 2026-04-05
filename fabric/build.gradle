@@ -34,7 +34,18 @@ shadowJar {
 remapJar {
     input.set shadowJar.archiveFile
     dependsOn shadowJar
+    archiveClassifier.set(null)
 }
+
+task renameJarForPublication(type: Zip, dependsOn: remapJar) {
+    from remapJar.archiveFile.map { zipTree(it) }
+    // extension "jar"
+    metadataCharset "UTF-8"
+    destinationDirectory = base.libsDirectory
+    archiveClassifier.set(project.name)
+}
+
+assemble.dependsOn renameJarForPublication
 
 sourcesJar {
     def commonSources = project(":common").sourcesJar

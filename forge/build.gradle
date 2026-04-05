@@ -2,6 +2,12 @@ plugins {
     id("com.gradleup.shadow") version "9.4.1"
 }
 
+loom {
+    forge {
+        mixinConfig "playingcards.mixins.json"
+    }
+}
+
 architectury {
     platformSetupLoomIde()
     forge()
@@ -42,12 +48,33 @@ shadowJar {
 remapJar {
     input.set shadowJar.archiveFile
     dependsOn shadowJar
+    archiveClassifier = null
+}
+
+task renameJarForPublication(type: Zip, dependsOn: remapJar) {
+    from remapJar.archiveFile.map { zipTree(it) }
+    // extension "jar"
+    metadataCharset "UTF-8"
+    destinationDirectory = base.libsDirectory
+    archiveClassifier.set(project.name)
+}
+
+assemble.dependsOn renameJarForPublication
+
+jar {
+    archiveClassifier = "dev"
 }
 
 sourcesJar {
-    def commonSources = project(":common").sourcesJar
-    dependsOn commonSources
-    from commonSources.archiveFile.map { zipTree(it) }
+    afterEvaluate {
+        [":common"].forEach {
+            def depSources = project(it).sourcesJar
+            dependsOn depSources
+            from(depSources.archiveFile.map { zipTree(it) }) {
+                exclude "architectury.accessWidener"
+            }
+        }
+    }
 }
 
 components.java {

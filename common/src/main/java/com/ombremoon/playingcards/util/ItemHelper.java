@@ -19,14 +19,14 @@ public class ItemHelper {
     public static void addCard(Player player, ItemStack stack) {
         boolean addedNow = addStackOrSpawn(player.level(), player, stack);
         if (!player.level().isClientSide() && addedNow) {
-            ModNetworking.syncCardCount(player);
+            ModNetworking.syncCardCountOf(player);
         }
     }
 
     public static void removeCard(Player player, ItemStack stack) {
         stack.shrink(1);
         if (!player.level().isClientSide()) {
-            ModNetworking.syncCardCount(player);
+            ModNetworking.syncCardCountOf(player);
         }
     }
 

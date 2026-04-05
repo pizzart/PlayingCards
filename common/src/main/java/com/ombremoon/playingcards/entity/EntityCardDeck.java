@@ -1,6 +1,5 @@
 package com.ombremoon.playingcards.entity;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +21,9 @@ import com.ombremoon.playingcards.util.ChatHelper;
 import com.ombremoon.playingcards.util.ItemHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -192,6 +194,7 @@ public class EntityCardDeck extends EntityStacked {
         this.entityData.define(ROTATION, 0F);
         this.entityData.define(SKIN_ID, (byte) 0);
         this.entityData.define(OWNER_UUID, Optional.empty());
+        this.entityData.define(REFERENCES, new HashSet<>());
     }
 
     @Override
@@ -201,6 +204,13 @@ public class EntityCardDeck extends EntityStacked {
         this.entityData.set(SKIN_ID, compoundTag.getByte("SkinID"));
         if (compoundTag.hasUUID("OwnerID"))
             this.entityData.set(OWNER_UUID, Optional.of(compoundTag.getUUID("OwnerID")));
+
+        Set<UUID> refs = new HashSet<>();
+        ListTag list = compoundTag.getList("References", Tag.TAG_INT_ARRAY);
+        for (Tag tag : list) {
+            refs.add(NbtUtils.loadUUID(tag));
+        }
+        this.entityData.set(REFERENCES, refs);
     }
 
     @Override
@@ -211,6 +221,12 @@ public class EntityCardDeck extends EntityStacked {
         UUID uuid = getOwnerUUID();
         if (uuid != null)
             compoundTag.putUUID("OwnerID", uuid);
+
+        ListTag list = new ListTag();
+        for (UUID u : this.entityData.get(REFERENCES)) {
+            list.add(NbtUtils.createUUID(u));
+        }
+        compoundTag.put("References", list);
     }
 
     @Override
@@ -223,7 +239,7 @@ public class EntityCardDeck extends EntityStacked {
                                     && stack.getTag().getUUID("UUID").equals(getUUID()),
                             Integer.MAX_VALUE,
                             player.inventoryMenu.getCraftSlots());
-                    ModNetworking.syncCardCount(player);
+                    ModNetworking.syncCardCountOf(player);
                 } else {
                     entity.discard();
                 }

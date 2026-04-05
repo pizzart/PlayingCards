@@ -66,13 +66,14 @@ public class Items {
 
     public static final RegistrySupplier<CreativeModeTab> TAB = TABS.register(PCReference.MOD_ID,
             () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                    .title(Component.translatable("itemGroup." + PCReference.MOD_ID + ".tab"))
                     .icon(() -> new ItemStack(CARD.get()))
                     .displayItems(
                             (itemDisplayParameters, output) -> {
                                 Iterator<RegistrySupplier<Item>> it = ITEMS.iterator();
                                 while (it.hasNext()) {
                                     var i = it.next();
-                                    if (!(i.get() instanceof ItemCardCovered))
+                                    if (i.get() instanceof ItemCardCovered)
                                         continue;
 
                                     if (i.get() instanceof ItemCardDeck deck) {
@@ -82,7 +83,6 @@ public class Items {
                                     }
                                 }
                             })
-                    .title(Component.translatable("itemGroup." + PCReference.MOD_ID + ".tab"))
                     .build());
 
     // public static final RegistryObject<Item> DICE_WHITE =

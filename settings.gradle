@@ -11,6 +11,8 @@ pluginManagement {
 //     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 // }
 
-include("common", "forge", "fabric")
+include("common")
+include("forge")
+include("fabric")
 
 rootProject.name = "PlayingCards"

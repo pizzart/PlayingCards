@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.ombremoon.playingcards.main.PlayingCards;
+import com.ombremoon.playingcards.PlayingCards;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.AbstractClientPlayer;

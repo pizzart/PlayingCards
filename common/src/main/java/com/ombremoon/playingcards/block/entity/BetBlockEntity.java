@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BetBlockEntity extends BaseContainerBlockEntity implements ImplementedContainer {
     private final NonNullList<ItemStack> items = NonNullList.withSize(54, ItemStack.EMPTY);
+
     private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
         protected void onOpen(Level p_155062_, BlockPos p_155063_, BlockState p_155064_) {
             BetBlockEntity.this.playSound(p_155064_, SoundEvents.BARREL_OPEN);
@@ -61,12 +62,19 @@ public class BetBlockEntity extends BaseContainerBlockEntity implements Implemen
         return items;
     }
 
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     protected void saveAdditional(CompoundTag tag) {
         ContainerHelper.saveAllItems(tag, items);
         super.saveAdditional(tag);
     }
 
     public void load(CompoundTag tag) {
+        items.clear();
         ContainerHelper.loadAllItems(tag, items);
         super.load(tag);
     }
@@ -98,6 +106,18 @@ public class BetBlockEntity extends BaseContainerBlockEntity implements Implemen
             this.openersCounter.recheckOpeners(this.getLevel(), this.getBlockPos(), this.getBlockState());
         }
 
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     void updateBlockState(BlockState pState, boolean pOpen) {

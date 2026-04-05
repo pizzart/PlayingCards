@@ -16,16 +16,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 
-public class RenderEntityCard extends EntityRenderer<EntityCard> {
-    public RenderEntityCard(EntityRendererProvider.Context pContext) {
+public class EntityCardRenderer extends EntityRenderer<EntityCard> {
+    public EntityCardRenderer(EntityRendererProvider.Context pContext) {
         super(pContext);
     }
 
     @Override
     public void render(EntityCard pEntity, float pEntityYaw, float pPartialTick, PoseStack pPoseStack,
             MultiBufferSource pBuffer, int pPackedLight) {
-        super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
-
         ItemStack card = new ItemStack(Items.CARD.get());
         card.setDamageValue(pEntity.getTopStackID());
 
@@ -43,6 +41,8 @@ public class RenderEntityCard extends EntityRenderer<EntityCard> {
         }
 
         pPoseStack.popPose();
+
+        super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
     }
 
     @Override

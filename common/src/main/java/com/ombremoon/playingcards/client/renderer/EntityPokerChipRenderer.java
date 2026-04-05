@@ -13,9 +13,9 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Random;
 
-public class RenderEntityPokerChip extends EntityRenderer<EntityPokerChip> {
+public class EntityPokerChipRenderer extends EntityRenderer<EntityPokerChip> {
 
-    public RenderEntityPokerChip(EntityRendererProvider.Context pContext) {
+    public EntityPokerChipRenderer(EntityRendererProvider.Context pContext) {
         super(pContext);
     }
 

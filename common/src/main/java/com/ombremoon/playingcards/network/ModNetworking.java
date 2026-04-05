@@ -30,14 +30,14 @@ public class ModNetworking {
         sendToClients(new SyncCardCountPacket(show));
     }
 
-    public static void syncCardCount(Player player, int count) {
+    public static void syncCardCountOf(Player player, int count) {
         if (player.level().getGameRules().getBoolean(CardGameRules.SHOW_PLAYER_CARD_COUNT)) {
             sendToClients(new SyncCardCountPacket(player.getUUID(), count));
         }
     }
 
-    public static void syncCardCount(Player player) {
-        ModNetworking.syncCardCount(player, ItemHelper.getPlayerCardCount(player));
+    public static void syncCardCountOf(Player player) {
+        ModNetworking.syncCardCountOf(player, ItemHelper.getPlayerCardCount(player));
     }
 
     public static void syncCardCountsAll() {
@@ -49,20 +49,20 @@ public class ModNetworking {
         syncCardCounts(counts, server.getGameRules().getBoolean(CardGameRules.SHOW_PLAYER_CARD_COUNT));
     }
 
-    public static void syncCardCountsAll(ServerPlayer player) {
+    public static void syncCardCountsAllTo(ServerPlayer player) {
         Map<UUID, Integer> counts = new HashMap<>();
         MinecraftServer server = GameInstance.getServer();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             counts.put(p.getUUID(), ItemHelper.getPlayerCardCount(p));
         }
-        syncCardCounts(counts, server.getGameRules().getBoolean(CardGameRules.SHOW_PLAYER_CARD_COUNT), player);
+        syncCardCountsTo(counts, server.getGameRules().getBoolean(CardGameRules.SHOW_PLAYER_CARD_COUNT), player);
     }
 
     public static void syncCardCounts(Map<UUID, Integer> counts, boolean show) {
         sendToClients(new SyncCardCountPacket(counts, show));
     }
 
-    public static void syncCardCounts(Map<UUID, Integer> counts, boolean show, ServerPlayer player) {
+    public static void syncCardCountsTo(Map<UUID, Integer> counts, boolean show, ServerPlayer player) {
         sendToPlayer(new SyncCardCountPacket(counts, show), player);
     }
 

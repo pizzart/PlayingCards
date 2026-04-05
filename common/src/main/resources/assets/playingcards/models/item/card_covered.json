@@ -1,9 +1,29 @@
 {
-	"parent": "playingcards:item/card_base",
-	"overrides": [
-		{"predicate": {"skin": 0},  "model": "playingcards:item/card_covered_blue"},
-		{"predicate": {"skin": 1},  "model": "playingcards:item/card_covered_red"},
-		{"predicate": {"skin": 2},  "model": "playingcards:item/card_covered_black"},
-		{"predicate": {"skin": 3},  "model": "playingcards:item/card_covered_pig"}
-	]
+    "parent": "playingcards:item/card_base",
+    "overrides": [
+        {
+            "predicate": {
+                "playingcards:skin": 0.00
+            },
+            "model": "playingcards:item/card_covered_blue"
+        },
+        {
+            "predicate": {
+                "playingcards:skin": 0.01
+            },
+            "model": "playingcards:item/card_covered_red"
+        },
+        {
+            "predicate": {
+                "playingcards:skin": 0.02
+            },
+            "model": "playingcards:item/card_covered_black"
+        },
+        {
+            "predicate": {
+                "playingcards:skin": 0.03
+            },
+            "model": "playingcards:item/card_covered_pig"
+        }
+    ]
 }

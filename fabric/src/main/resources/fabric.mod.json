@@ -7,12 +7,18 @@
     "authors": [
         "${mod_authors}"
     ],
+    "mixins": [
+        "${mod_id}.mixins.json"
+    ],
     "license": "${mod_license}",
     "icon": "assets/icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.ombremoon.playingcards.fabric.PlayingCardsFabric"
+            "com.ombremoon.playingcards.PlayingCards::init"
+        ],
+        "client": [
+            "com.ombremoon.playingcards.fabric.PlayingCardsFabricClient"
         ]
     },
     "depends": {

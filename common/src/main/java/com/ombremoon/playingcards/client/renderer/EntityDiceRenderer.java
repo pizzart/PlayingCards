@@ -7,9 +7,9 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-public class RenderEntityDice extends EntityRenderer<EntityDice> {
+public class EntityDiceRenderer extends EntityRenderer<EntityDice> {
 
-    public RenderEntityDice(EntityRendererProvider.Context pContext) {
+    public EntityDiceRenderer(EntityRendererProvider.Context pContext) {
         super(pContext);
     }
 

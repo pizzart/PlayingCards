@@ -15,7 +15,7 @@ public class CommonEvents {
                 return;
 
             if (stack.getItem() instanceof ItemCardCovered) {
-                ModNetworking.syncCardCount(player, 1 + ItemHelper.getPlayerCardCount(player));
+                ModNetworking.syncCardCountOf(player, 1 + ItemHelper.getPlayerCardCount(player));
             }
         });
         PlayerEvent.DROP_ITEM.register((player, entity) -> {
@@ -23,7 +23,7 @@ public class CommonEvents {
                 return EventResult.pass();
 
             if (entity.getItem().getItem() instanceof ItemCardCovered) {
-                ModNetworking.syncCardCount(player);
+                ModNetworking.syncCardCountOf(player);
             }
             return EventResult.pass();
         });
@@ -33,8 +33,8 @@ public class CommonEvents {
 
             boolean rule = player.level().getGameRules().getBoolean(CardGameRules.SHOW_PLAYER_CARD_COUNT);
             if (rule) {
-                ModNetworking.syncCardCount(player);
-                ModNetworking.syncCardCountsAll(player);
+                ModNetworking.syncCardCountOf(player);
+                ModNetworking.syncCardCountsAllTo(player);
             }
         });
     }
