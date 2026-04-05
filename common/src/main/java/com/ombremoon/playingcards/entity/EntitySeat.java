@@ -25,10 +25,6 @@ public class EntitySeat extends Entity {
         setPos(sourceBlock.getX() + 0.5F, sourceBlock.getY() + 0.3F, sourceBlock.getZ() + 0.5F);
     }
 
-    private BlockPos getSourceBlock() {
-        return sourceBlock;
-    }
-
     public static void createSeat(Level world, BlockPos pos, Player player) {
 
         if (!world.isClientSide) {

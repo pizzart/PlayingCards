@@ -22,8 +22,6 @@ import net.minecraft.world.level.Level;
 public class CardHelper {
     public static final String[] SUITES = { "card.spades", "card.clubs", "card.diamonds", "card.hearts" };
     public static final String[] BASIC_COLORS = { "card.black", "card.red" };
-    public static final String[] CARD_SKIN_NAMES = { "card.skin.blue", "card.skin.red", "card.skin.black",
-            "card.skin.pig" };
 
     public static void renderItem(ItemStack stack, Level level, double offsetX, double offsetY, double offsetZ,
             PoseStack matrixStack, MultiBufferSource buffer, int combinedLight) {
@@ -67,36 +65,6 @@ public class CardHelper {
     public static void flipCardInMainHand(Player player) {
         flipCard(player.getInventory().selected, player);
     }
-
-    // public static int getDeckSize(int skinId) {
-    // return switch (skinId) {
-    // case 0 -> 36;
-    // case 1 -> 54;
-    // case 2 -> 52;
-    // case 3 -> 108;
-    // default -> 52;
-    // };
-    // }
-    //
-    // public static MutableComponent getSkinName(int skinId) {
-    // return Component.translatable(CARD_SKIN_NAMES[skinId]);
-    // }
-    //
-    // public static int getSkinColor(int skinId) {
-    // return switch (skinId) {
-    // case 0 -> -13461821;
-    // case 1 -> -3006916;
-    // case 2 -> -6710887;
-    // case 3 -> -4299656;
-    // default -> 0;
-    // };
-    // }
-    //
-    // public static MutableComponent getSkinNameColored(int skinId) {
-    // return getSkinName(skinId)
-    // .withStyle(style ->
-    // style.withColor(TextColor.fromRgb(getSkinColor(skinId))));
-    // }
 
     public static boolean isCardTwoSuits(int id) {
         return id / 4 + 1 == 14;
