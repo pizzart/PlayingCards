@@ -14,16 +14,16 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.UUID;
 
-public class BlockEntityPokerTable extends BlockEntityBase {
+public class PokerTableBlockEntity extends BlockEntityBase {
 
     private UUID ownerID;
     private String ownerName;
 
-    public BlockEntityPokerTable(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+    public PokerTableBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
 
-    public BlockEntityPokerTable(BlockPos pPos, BlockState pBlockState) {
+    public PokerTableBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(BlockEntityTypes.POKER_TABLE.get(), pPos, pBlockState);
     }
 

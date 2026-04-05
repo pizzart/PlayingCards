@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.event;
 
-import com.ombremoon.playingcards.gamerules.CardGameRules;
+import com.ombremoon.playingcards.gamerule.CardGameRules;
 import com.ombremoon.playingcards.item.ItemCardCovered;
 import com.ombremoon.playingcards.network.ModNetworking;
 import com.ombremoon.playingcards.util.ItemHelper;

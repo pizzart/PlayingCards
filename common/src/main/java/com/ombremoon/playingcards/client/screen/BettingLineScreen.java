@@ -1,7 +1,7 @@
-package com.ombremoon.playingcards.client.screens;
+package com.ombremoon.playingcards.client.screen;
 
 import com.ombremoon.playingcards.data.Costs;
-import com.ombremoon.playingcards.menus.BetBlockMenu;
+import com.ombremoon.playingcards.world.BettingLineMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,12 +13,12 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-public class BetBlockScreen extends AbstractContainerScreen<BetBlockMenu> {
+public class BettingLineScreen extends AbstractContainerScreen<BettingLineMenu> {
     private static final ResourceLocation CONTAINER_BACKGROUND = ResourceLocation
             .tryParse("textures/gui/container/generic_54.png");
     private final int containerRows;
 
-    public BetBlockScreen(BetBlockMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
+    public BettingLineScreen(BettingLineMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
         int j = 114;
         this.containerRows = pMenu.getRowCount();

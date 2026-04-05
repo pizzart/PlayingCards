@@ -1,7 +1,6 @@
 package com.ombremoon.playingcards.block;
 
 import com.ombremoon.playingcards.entity.EntitySeat;
-import com.ombremoon.playingcards.block.base.BlockBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -20,29 +19,31 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class BlockBarStool extends BlockBase {
+public class BarStoolBlock extends Block {
     public static final IntegerProperty FACING = IntegerProperty.create("facing", 0, 7);
     private static final VoxelShape AABB = Block.box(3, 0, 3, 13, 16, 13);
 
-    public BlockBarStool() {
+    public BarStoolBlock() {
         super(Block.Properties.of().sound(SoundType.WOOD).strength(1).noOcclusion());
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, 0));
     }
 
     @Override
-    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand,
+            BlockHitResult pHit) {
         EntitySeat.createSeat(pLevel, pPos, pPlayer);
         return InteractionResult.SUCCESS;
     }
 
     /*
-        Methods for Block properties.
+     * Methods for Block properties.
      */
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext pContext) {
         if (pContext.getPlayer() != null) {
-            return defaultBlockState().setValue(FACING, Mth.floor((double) ((pContext.getPlayer().getYRot() + 180) * 8.0F / 360.0F) + 0.5D) & 7);
+            return defaultBlockState().setValue(FACING,
+                    Mth.floor((double) ((pContext.getPlayer().getYRot() + 180) * 8.0F / 360.0F) + 0.5D) & 7);
         }
 
         return super.getStateForPlacement(pContext);
@@ -54,7 +55,7 @@ public class BlockBarStool extends BlockBase {
     }
 
     /*
-        Methods for Blocks that are not full and solid cubes.
+     * Methods for Blocks that are not full and solid cubes.
      */
 
     @Override
@@ -63,7 +64,8 @@ public class BlockBarStool extends BlockBase {
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+    public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos,
+            CollisionContext pContext) {
         return AABB;
     }
 
@@ -71,6 +73,5 @@ public class BlockBarStool extends BlockBase {
     public boolean propagatesSkylightDown(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
         return true;
     }
-
 
 }

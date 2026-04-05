@@ -6,7 +6,7 @@ import java.util.UUID;
 
 import com.ombremoon.playingcards.data.DataSerializers;
 import com.ombremoon.playingcards.event.CommonEvents;
-import com.ombremoon.playingcards.gamerules.CardGameRules;
+import com.ombremoon.playingcards.gamerule.CardGameRules;
 import com.ombremoon.playingcards.main.CommonClass;
 import com.ombremoon.playingcards.registry.Registries;
 

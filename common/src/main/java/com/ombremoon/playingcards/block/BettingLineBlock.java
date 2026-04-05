@@ -1,6 +1,6 @@
 package com.ombremoon.playingcards.block;
 
-import com.ombremoon.playingcards.block.entity.BetBlockEntity;
+import com.ombremoon.playingcards.block.entity.BettingLineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,11 +29,11 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
-public class BetBlock extends BaseEntityBlock {
+public class BettingLineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
-    public BetBlock() {
+    public BettingLineBlock() {
         super(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F)
                 .sound(SoundType.WOOD).ignitedByLava());
         this.registerDefaultState(
@@ -46,8 +46,8 @@ public class BetBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         } else {
             BlockEntity blockentity = pLevel.getBlockEntity(pPos);
-            if (blockentity instanceof BetBlockEntity) {
-                pPlayer.openMenu((BetBlockEntity) blockentity);
+            if (blockentity instanceof BettingLineBlockEntity) {
+                pPlayer.openMenu((BettingLineBlockEntity) blockentity);
             }
 
             return InteractionResult.CONSUME;
@@ -68,15 +68,15 @@ public class BetBlock extends BaseEntityBlock {
 
     public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         BlockEntity blockentity = pLevel.getBlockEntity(pPos);
-        if (blockentity instanceof BetBlockEntity) {
-            ((BetBlockEntity) blockentity).recheckOpen();
+        if (blockentity instanceof BettingLineBlockEntity) {
+            ((BettingLineBlockEntity) blockentity).recheckOpen();
         }
 
     }
 
     @Nullable
     public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-        return new BetBlockEntity(pPos, pState);
+        return new BettingLineBlockEntity(pPos, pState);
     }
 
     /**
@@ -99,8 +99,8 @@ public class BetBlock extends BaseEntityBlock {
             ItemStack pStack) {
         if (pStack.hasCustomHoverName()) {
             BlockEntity blockentity = pLevel.getBlockEntity(pPos);
-            if (blockentity instanceof BetBlockEntity) {
-                ((BetBlockEntity) blockentity).setCustomName(pStack.getHoverName());
+            if (blockentity instanceof BettingLineBlockEntity) {
+                ((BettingLineBlockEntity) blockentity).setCustomName(pStack.getHoverName());
             }
         }
 

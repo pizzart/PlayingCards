@@ -1,10 +1,9 @@
 package com.ombremoon.playingcards.block;
 
-import com.ombremoon.playingcards.block.entity.BlockEntityPokerTable;
+import com.ombremoon.playingcards.block.entity.PokerTableBlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.ombremoon.playingcards.block.base.BlockContainerBase;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.util.Location;
 import net.minecraft.core.BlockPos;
@@ -16,7 +15,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class BlockPokerTable extends BlockContainerBase {
+public class PokerTableBlock extends BaseEntityBlock {
 
     private static final BooleanProperty NORTH = BooleanProperty.create("north");
     private static final BooleanProperty EAST = BooleanProperty.create("east");
@@ -39,7 +40,7 @@ public class BlockPokerTable extends BlockContainerBase {
 
     private static final VoxelShape AABB = Block.box(0, 0, 0, 16, 15, 16);
 
-    public BlockPokerTable() {
+    public PokerTableBlock() {
         super(Block.Properties.of().sound(SoundType.WOOD).strength(1).noCollission());
         this.registerDefaultState(this.getStateDefinition().any().setValue(NORTH, false).setValue(EAST, false)
                 .setValue(SOUTH, false).setValue(WEST, false).setValue(NORTHWEST, false).setValue(NORTHEAST, false)
@@ -54,7 +55,7 @@ public class BlockPokerTable extends BlockContainerBase {
             Location location = new Location(pLevel, pPos);
             BlockEntity tileEntity = location.getTileEntity();
 
-            if (tileEntity instanceof BlockEntityPokerTable pokerTable)
+            if (tileEntity instanceof PokerTableBlockEntity pokerTable)
                 pokerTable.setOwner(player);
         }
     }
@@ -66,7 +67,7 @@ public class BlockPokerTable extends BlockContainerBase {
     private boolean canConnectTo(LevelAccessor world, BlockPos pos, int offX, int offZ) {
         BlockPos otherPos = pos.offset(offX, 0, offZ);
         Block otherBlock = world.getBlockState(otherPos).getBlock();
-        return otherBlock instanceof BlockPokerTable;
+        return otherBlock instanceof PokerTableBlock;
     }
 
     /*
@@ -128,5 +129,10 @@ public class BlockPokerTable extends BlockContainerBase {
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         return BlockEntityTypes.POKER_TABLE.get().create(blockPos, blockState);
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState pState) {
+        return RenderShape.MODEL;
     }
 }

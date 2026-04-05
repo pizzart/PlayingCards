@@ -1,4 +1,4 @@
-package com.ombremoon.playingcards.menus;
+package com.ombremoon.playingcards.world;
 
 import com.ombremoon.playingcards.registry.MenuTypes;
 import net.minecraft.world.Container;
@@ -9,34 +9,34 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public class BetBlockMenu extends AbstractContainerMenu {
+public class BettingLineMenu extends AbstractContainerMenu {
     private final Container container;
     private static final int ROWS = 6;
 
-    public BetBlockMenu(int pContainerId, Inventory pPlayerInventory) {
+    public BettingLineMenu(int pContainerId, Inventory pPlayerInventory) {
         this(pContainerId, pPlayerInventory, new SimpleContainer(ROWS * 9));
     }
 
-    public BetBlockMenu(int pContainerId, Inventory pPlayerInventory, Container pContainer) {
+    public BettingLineMenu(int pContainerId, Inventory pPlayerInventory, Container pContainer) {
         super(MenuTypes.BET_MENU.get(), pContainerId);
         checkContainerSize(pContainer, ROWS * 9);
         this.container = pContainer;
         pContainer.startOpen(pPlayerInventory.player);
         int i = (ROWS - 4) * 18;
 
-        for(int j = 0; j < ROWS; ++j) {
-            for(int k = 0; k < 9; ++k) {
+        for (int j = 0; j < ROWS; ++j) {
+            for (int k = 0; k < 9; ++k) {
                 this.addSlot(new Slot(pContainer, k + j * 9, 8 + k * 18, 18 + j * 18));
             }
         }
 
-        for(int l = 0; l < 3; ++l) {
-            for(int j1 = 0; j1 < 9; ++j1) {
+        for (int l = 0; l < 3; ++l) {
+            for (int j1 = 0; j1 < 9; ++j1) {
                 this.addSlot(new Slot(pPlayerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 103 + l * 18 + i));
             }
         }
 
-        for(int i1 = 0; i1 < 9; ++i1) {
+        for (int i1 = 0; i1 < 9; ++i1) {
             this.addSlot(new Slot(pPlayerInventory, i1, 8 + i1 * 18, 161 + i));
         }
 
@@ -50,7 +50,8 @@ public class BetBlockMenu extends AbstractContainerMenu {
     }
 
     /**
-     * Handle when the stack in slot {@code index} is shift-clicked. Normally this moves the stack between the player
+     * Handle when the stack in slot {@code index} is shift-clicked. Normally this
+     * moves the stack between the player
      * inventory and the other inventory(s).
      */
     public ItemStack quickMoveStack(Player pPlayer, int pIndex) {

@@ -1,7 +1,7 @@
 package com.ombremoon.playingcards.registry;
 
 import com.ombremoon.playingcards.main.PCReference;
-import com.ombremoon.playingcards.menus.BetBlockMenu;
+import com.ombremoon.playingcards.world.BettingLineMenu;
 
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -13,6 +13,6 @@ public class MenuTypes {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(PCReference.MOD_ID,
             Registries.MENU);
 
-    public static final RegistrySupplier<MenuType<BetBlockMenu>> BET_MENU = MENU_TYPES.register("bet",
-            () -> new MenuType<BetBlockMenu>(BetBlockMenu::new, FeatureFlags.VANILLA_SET));
+    public static final RegistrySupplier<MenuType<BettingLineMenu>> BET_MENU = MENU_TYPES.register("bet",
+            () -> new MenuType<BettingLineMenu>(BettingLineMenu::new, FeatureFlags.VANILLA_SET));
 }

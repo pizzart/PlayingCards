@@ -2,9 +2,9 @@ package com.ombremoon.playingcards.registry;
 
 import java.util.Iterator;
 
-import com.ombremoon.playingcards.block.BetBlock;
-import com.ombremoon.playingcards.block.BlockBarStool;
-import com.ombremoon.playingcards.block.BlockPokerTable;
+import com.ombremoon.playingcards.block.BettingLineBlock;
+import com.ombremoon.playingcards.block.BarStoolBlock;
+import com.ombremoon.playingcards.block.PokerTableBlock;
 import com.ombremoon.playingcards.block.base.BlockItemBase;
 import com.ombremoon.playingcards.item.ItemCard;
 import com.ombremoon.playingcards.item.ItemCardCovered;
@@ -31,13 +31,13 @@ public class Items {
 
     // ----- BLOCKS ------\\
 
-    public static final RegistrySupplier<Block> POKER_TABLE = BLOCKS.register("poker_table", BlockPokerTable::new);
-    public static final RegistrySupplier<Block> BET_BLOCK = BLOCKS.register("bet_block", BetBlock::new);
-    public static final RegistrySupplier<Block> BAR_STOOL = BLOCKS.register("bar_stool", BlockBarStool::new);
+    public static final RegistrySupplier<Block> POKER_TABLE = BLOCKS.register("poker_table", PokerTableBlock::new);
+    public static final RegistrySupplier<Block> BETTING_LINE = BLOCKS.register("betting_line", BettingLineBlock::new);
+    public static final RegistrySupplier<Block> BAR_STOOL = BLOCKS.register("bar_stool", BarStoolBlock::new);
     public static final RegistrySupplier<Item> POKER_TABLE_ITEM = ITEMS.register("poker_table",
             () -> new BlockItemBase(POKER_TABLE.get()));
     public static final RegistrySupplier<Item> BET_BLOCK_ITEM = ITEMS.register("bet_block",
-            () -> new BlockItemBase(BET_BLOCK.get()));
+            () -> new BlockItemBase(BETTING_LINE.get()));
     public static final RegistrySupplier<Item> BAR_STOOL_ITEM = ITEMS.register("bar_stool",
             () -> new BlockItemBase(BAR_STOOL.get()));
 

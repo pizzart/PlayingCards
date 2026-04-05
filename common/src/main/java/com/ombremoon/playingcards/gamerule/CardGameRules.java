@@ -1,4 +1,4 @@
-package com.ombremoon.playingcards.gamerules;
+package com.ombremoon.playingcards.gamerule;
 
 import com.ombremoon.playingcards.network.ModNetworking;
 

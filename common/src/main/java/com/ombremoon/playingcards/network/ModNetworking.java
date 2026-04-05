@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.ombremoon.playingcards.data.Costs;
-import com.ombremoon.playingcards.gamerules.CardGameRules;
+import com.ombremoon.playingcards.gamerule.CardGameRules;
 import com.ombremoon.playingcards.main.CommonClass;
 import com.ombremoon.playingcards.util.ItemHelper;
 

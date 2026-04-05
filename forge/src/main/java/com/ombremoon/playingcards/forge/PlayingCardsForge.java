@@ -6,13 +6,13 @@ import com.ombremoon.playingcards.registry.EntityTypes;
 import com.ombremoon.playingcards.registry.MenuTypes;
 import com.ombremoon.playingcards.registry.ModelOverrides;
 import com.ombremoon.playingcards.PlayingCards;
-import com.ombremoon.playingcards.client.renderer.BetBlockRenderer;
+import com.ombremoon.playingcards.client.renderer.BettingLineBlockRenderer;
 import com.ombremoon.playingcards.client.renderer.EntityCardDeckRenderer;
 import com.ombremoon.playingcards.client.renderer.EntityCardRenderer;
 import com.ombremoon.playingcards.client.renderer.EntityDiceRenderer;
 import com.ombremoon.playingcards.client.renderer.EntityPokerChipRenderer;
 import com.ombremoon.playingcards.client.renderer.EntitySeatRenderer;
-import com.ombremoon.playingcards.client.screens.BetBlockScreen;
+import com.ombremoon.playingcards.client.screen.BettingLineScreen;
 import com.ombremoon.playingcards.event.ClientEvents;
 
 import dev.architectury.platform.forge.EventBuses;
@@ -36,7 +36,7 @@ public class PlayingCardsForge {
     public void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ClientEvents.register();
-            MenuScreens.register(MenuTypes.BET_MENU.get(), BetBlockScreen::new);
+            MenuScreens.register(MenuTypes.BET_MENU.get(), BettingLineScreen::new);
             ModelOverrides.register();
         });
     }
@@ -47,6 +47,6 @@ public class PlayingCardsForge {
         event.registerEntityRenderer(EntityTypes.POKER_CHIP.get(), EntityPokerChipRenderer::new);
         event.registerEntityRenderer(EntityTypes.DICE.get(), EntityDiceRenderer::new);
         event.registerEntityRenderer(EntityTypes.SEAT.get(), EntitySeatRenderer::new);
-        event.registerBlockEntityRenderer(BlockEntityTypes.BET_BLOCK.get(), BetBlockRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityTypes.BET_BLOCK.get(), BettingLineBlockRenderer::new);
     }
 }

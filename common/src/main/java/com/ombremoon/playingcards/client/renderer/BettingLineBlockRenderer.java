@@ -2,7 +2,7 @@ package com.ombremoon.playingcards.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.ombremoon.playingcards.block.entity.BetBlockEntity;
+import com.ombremoon.playingcards.block.entity.BettingLineBlockEntity;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -22,16 +22,17 @@ import org.joml.Quaternionf;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BetBlockRenderer implements BlockEntityRenderer<BetBlockEntity> {
+public class BettingLineBlockRenderer implements BlockEntityRenderer<BettingLineBlockEntity> {
     private final ItemRenderer itemRenderer;
     private final Map<Item, BetItem> betItems = new HashMap<>();
 
-    public BetBlockRenderer(BlockEntityRendererProvider.Context context) {
+    public BettingLineBlockRenderer(BlockEntityRendererProvider.Context context) {
         this.itemRenderer = context.getItemRenderer();
     }
 
     @Override
-    public void render(BetBlockEntity betBlockEntity, float f, PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay) {
+    public void render(BettingLineBlockEntity betBlockEntity, float f, PoseStack poseStack,
+            MultiBufferSource bufferSource, int light, int overlay) {
         float scale = 0.25f;
         int containerSize = betBlockEntity.getContainerSize();
         float contSizeF = (float) containerSize;
@@ -40,8 +41,7 @@ public class BetBlockRenderer implements BlockEntityRenderer<BetBlockEntity> {
         BlockPos pos = betBlockEntity.getBlockPos();
         int packedLight = LightTexture.pack(
                 level.getBrightness(LightLayer.BLOCK, pos.above()),
-                level.getBrightness(LightLayer.SKY, pos.above())
-        );
+                level.getBrightness(LightLayer.SKY, pos.above()));
 
         poseStack.pushPose();
         poseStack.translate(0.05f, 1f, 0.05f);
@@ -52,7 +52,8 @@ public class BetBlockRenderer implements BlockEntityRenderer<BetBlockEntity> {
                 float angle = ((float) i / contSizeF * 360f);
                 BetItem betItem;
                 Item item = stack.getItem();
-                if (betItems.containsKey(item)) betItem = betItems.get(item);
+                if (betItems.containsKey(item))
+                    betItem = betItems.get(item);
                 else {
                     if (item instanceof BlockItem b && itemRenderer.getModel(stack, level, null, 0).isGui3d()) {
                         AABB aabb = b.getBlock().defaultBlockState().getShape(level, pos).bounds();
@@ -60,20 +61,22 @@ public class BetBlockRenderer implements BlockEntityRenderer<BetBlockEntity> {
                         double y = aabb.getYsize();
                         double z = aabb.getZsize();
                         double size = Math.min(Math.min(x, y), z);
-                        Quaternionf rotation = size == x ? Axis.XP.rotationDegrees(90) : size == z ? Axis.ZP.rotationDegrees(90) : new Quaternionf();
+                        Quaternionf rotation = size == x ? Axis.XP.rotationDegrees(90)
+                                : size == z ? Axis.ZP.rotationDegrees(90) : new Quaternionf();
                         betItem = new BetItem(true, rotation, (float) size);
-                    }
-                    else {
+                    } else {
                         betItem = new BetItem(false, Axis.XP.rotationDegrees(90), 0.125f);
                     }
                     betItems.put(item, betItem);
                 }
                 for (int j = 0; j < Math.min(stack.getCount(), Math.floor(6f / betItem.y)); j++) {
                     poseStack.pushPose();
-                    poseStack.translate((i % 9) / 8f * 3.5f, betItem.y * 0.5f * j + (betItem.isBlock ? 0.25f : 0f), Math.floor((float) i / 9) / 5f * 3.5f);
+                    poseStack.translate((i % 9) / 8f * 3.5f, betItem.y * 0.5f * j + (betItem.isBlock ? 0.25f : 0f),
+                            Math.floor((float) i / 9) / 5f * 3.5f);
                     poseStack.mulPose(Axis.YP.rotationDegrees(angle + j * 4f));
                     poseStack.mulPose(betItem.rotation);
-                    itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, level, 0);
+                    itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+                            poseStack, bufferSource, level, 0);
                     poseStack.popPose();
                 }
             }
@@ -81,5 +84,6 @@ public class BetBlockRenderer implements BlockEntityRenderer<BetBlockEntity> {
         poseStack.popPose();
     }
 
-    record BetItem(boolean isBlock, Quaternionf rotation, float y) {}
+    record BetItem(boolean isBlock, Quaternionf rotation, float y) {
+    }
 }

@@ -1,9 +1,9 @@
 package com.ombremoon.playingcards.block.entity;
 
-import com.ombremoon.playingcards.block.BetBlock;
+import com.ombremoon.playingcards.block.BettingLineBlock;
 import com.ombremoon.playingcards.registry.BlockEntityTypes;
 import com.ombremoon.playingcards.world.ImplementedContainer;
-import com.ombremoon.playingcards.menus.BetBlockMenu;
+import com.ombremoon.playingcards.world.BettingLineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
@@ -25,18 +25,18 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BetBlockEntity extends BaseContainerBlockEntity implements ImplementedContainer {
+public class BettingLineBlockEntity extends BaseContainerBlockEntity implements ImplementedContainer {
     private final NonNullList<ItemStack> items = NonNullList.withSize(54, ItemStack.EMPTY);
 
     private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
         protected void onOpen(Level p_155062_, BlockPos p_155063_, BlockState p_155064_) {
-            BetBlockEntity.this.playSound(p_155064_, SoundEvents.BARREL_OPEN);
-            BetBlockEntity.this.updateBlockState(p_155064_, true);
+            BettingLineBlockEntity.this.playSound(p_155064_, SoundEvents.BARREL_OPEN);
+            BettingLineBlockEntity.this.updateBlockState(p_155064_, true);
         }
 
         protected void onClose(Level p_155072_, BlockPos p_155073_, BlockState p_155074_) {
-            BetBlockEntity.this.playSound(p_155074_, SoundEvents.BARREL_CLOSE);
-            BetBlockEntity.this.updateBlockState(p_155074_, false);
+            BettingLineBlockEntity.this.playSound(p_155074_, SoundEvents.BARREL_CLOSE);
+            BettingLineBlockEntity.this.updateBlockState(p_155074_, false);
         }
 
         protected void openerCountChanged(Level p_155066_, BlockPos p_155067_, BlockState p_155068_, int p_155069_,
@@ -44,16 +44,16 @@ public class BetBlockEntity extends BaseContainerBlockEntity implements Implemen
         }
 
         protected boolean isOwnContainer(Player p_155060_) {
-            if (p_155060_.containerMenu instanceof BetBlockMenu) {
-                Container container = ((BetBlockMenu) p_155060_.containerMenu).getContainer();
-                return container == BetBlockEntity.this;
+            if (p_155060_.containerMenu instanceof BettingLineMenu) {
+                Container container = ((BettingLineMenu) p_155060_.containerMenu).getContainer();
+                return container == BettingLineBlockEntity.this;
             } else {
                 return false;
             }
         }
     };
 
-    public BetBlockEntity(BlockPos pPos, BlockState pBlockState) {
+    public BettingLineBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(BlockEntityTypes.BET_BLOCK.get(), pPos, pBlockState);
     }
 
@@ -84,7 +84,7 @@ public class BetBlockEntity extends BaseContainerBlockEntity implements Implemen
     }
 
     protected AbstractContainerMenu createMenu(int pId, Inventory pPlayer) {
-        return new BetBlockMenu(pId, pPlayer, this);
+        return new BettingLineMenu(pId, pPlayer, this);
     }
 
     public void startOpen(Player pPlayer) {
@@ -121,11 +121,11 @@ public class BetBlockEntity extends BaseContainerBlockEntity implements Implemen
     }
 
     void updateBlockState(BlockState pState, boolean pOpen) {
-        this.level.setBlock(this.getBlockPos(), pState.setValue(BetBlock.OPEN, Boolean.valueOf(pOpen)), 3);
+        this.level.setBlock(this.getBlockPos(), pState.setValue(BettingLineBlock.OPEN, Boolean.valueOf(pOpen)), 3);
     }
 
     void playSound(BlockState pState, SoundEvent pSound) {
-        Vec3i vec3i = pState.getValue(BetBlock.FACING).getNormal();
+        Vec3i vec3i = pState.getValue(BettingLineBlock.FACING).getNormal();
         double d0 = (double) this.worldPosition.getX() + 0.5D + (double) vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + (double) vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + (double) vec3i.getZ() / 2.0D;
